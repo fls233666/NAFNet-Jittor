@@ -1,0 +1,22 @@
+thresholds: alignment.yml
+ordered_fp32: true
+cases:
+  initial_64x64:
+    fixture: ../artifacts/baseline/reference_inputs/initial_64x64.npz
+    weights: ../artifacts/alignment/phase3/initial_weights.pkl
+  pretrained_64x64:
+    fixture: ../artifacts/alignment/phase3/reference_inputs/pretrained_64x64.npz
+  pretrained_128x128:
+    fixture: ../artifacts/alignment/phase3/reference_inputs/pretrained_128x128.npz
+  pretrained_256x256:
+    fixture: ../artifacts/alignment/phase3/reference_inputs/pretrained_256x256.npz
+  pretrained_79x113:
+    fixture: ../artifacts/baseline/reference_inputs/pretrained_79x113.npz
+  pretrained_512x512:
+    fixture: ../artifacts/alignment/phase3/final/reference_inputs/pretrained_512x512.npz
+  gopro_crop_79x113:
+    fixture: ../artifacts/alignment/phase2/reference_inputs/pretrained_gopro_crop_79x113.npz
+  gopro_whole:
+    fixture: ../artifacts/alignment/phase3/final/reference_inputs/pretrained_gopro_GOPR0384_11_00-000001.npz
+    image_id: GOPR0384_11_00-000001
+pretrained_weights: ../artifacts/alignment/phase3/pretrained_weights.pkl

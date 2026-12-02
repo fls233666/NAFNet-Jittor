@@ -1,33 +1,35 @@
 # 网络结构改编自 megvii-research/NAFNet。
-# Copyright (c) 2022 megvii-model. All Rights Reserved. 许可证见 仓库根目录的 LICENSE。
+# Copyright (c) 2022 megvii-model. All Rights Reserved. 许可证见 pytorch/LICENSE。
 """NAFBlock、NAFNet 与 GoPro 使用的 NAFNetLocal。"""
 
 import jittor as jt
 from jittor import nn
 
+from . import ordered_fp32
 from .local_arch import LocalAvgPool2d
-from .ops import LayerNorm2d, SimpleGate
+from .ops import Conv2d, GlobalAvgPool2d, LayerNorm2d, PointwiseConv2d, SimpleGate
 
 
 class NAFBlock(nn.Module):
     """对 (N, C, H, W) 浮点特征应用两条残差分支，输出形状不变。"""
 
-    def __init__(self, channels, dw_expand=2, ffn_expand=2, drop_out_rate=0.0):
+    def __init__(self, channels, dw_expand=2, ffn_expand=2, drop_out_rate=0.0, ordered=False):
         super().__init__()
+        self.ordered = ordered
         dw_channels = channels * dw_expand
         ffn_channels = channels * ffn_expand
-        self.conv1 = nn.Conv2d(channels, dw_channels, 1)
-        self.conv2 = nn.Conv2d(dw_channels, dw_channels, 3, padding=1, groups=dw_channels)
-        self.conv3 = nn.Conv2d(dw_channels // 2, channels, 1)
+        self.conv1 = PointwiseConv2d(channels, dw_channels, ordered=ordered)
+        self.conv2 = Conv2d(dw_channels, dw_channels, 3, padding=1, groups=dw_channels, ordered=ordered)
+        self.conv3 = PointwiseConv2d(dw_channels // 2, channels, ordered=ordered)
         self.sca = nn.Sequential(
-            nn.AdaptiveAvgPool2d(1),
-            nn.Conv2d(dw_channels // 2, dw_channels // 2, 1),
+            GlobalAvgPool2d() if ordered else nn.AdaptiveAvgPool2d(1),
+            PointwiseConv2d(dw_channels // 2, dw_channels // 2, ordered=ordered),
         )
         self.sg = SimpleGate()
-        self.conv4 = nn.Conv2d(channels, ffn_channels, 1)
-        self.conv5 = nn.Conv2d(ffn_channels // 2, channels, 1)
-        self.norm1 = LayerNorm2d(channels)
-        self.norm2 = LayerNorm2d(channels)
+        self.conv4 = PointwiseConv2d(channels, ffn_channels, ordered=ordered)
+        self.conv5 = PointwiseConv2d(ffn_channels // 2, channels, ordered=ordered)
+        self.norm1 = LayerNorm2d(channels, ordered=ordered)
+        self.norm2 = LayerNorm2d(channels, ordered=ordered)
         self.dropout1 = nn.Dropout(drop_out_rate) if drop_out_rate else nn.Identity()
         self.dropout2 = nn.Dropout(drop_out_rate) if drop_out_rate else nn.Identity()
         # Jittor 会注册模块属性上的 Var。零系数让两条残差分支从恒等映射起步。
@@ -43,13 +45,15 @@ class NAFBlock(nn.Module):
         x = x * self.sca(x)
         x = self.conv3(x)
         x = self.dropout1(x)
-        y = inp + x * self.beta
+        y = ordered_fp32.add_scaled_residual(x, inp, self.beta) if self.ordered else inp + x * self.beta
 
         x = self.norm2(y)
         x = self.conv4(x)
         x = self.sg(x)
         x = self.conv5(x)
         x = self.dropout2(x)
+        if self.ordered:
+            return ordered_fp32.add_scaled_residual(x, y, self.gamma)
         return y + x * self.gamma
 
 
@@ -61,12 +65,13 @@ class NAFNet(nn.Module):
     """
 
     def __init__(self, img_channel=3, width=32, middle_blk_num=1,
-                 enc_blk_nums=(1, 1, 1, 28), dec_blk_nums=(1, 1, 1, 1)):
+                 enc_blk_nums=(1, 1, 1, 28), dec_blk_nums=(1, 1, 1, 1), ordered=False):
         super().__init__()
         if len(enc_blk_nums) != len(dec_blk_nums):
             raise ValueError(f"NAFNet: 编解码级数必须一致，实际 {enc_blk_nums} / {dec_blk_nums}")
-        self.intro = nn.Conv2d(img_channel, width, 3, padding=1)
-        self.ending = nn.Conv2d(width, img_channel, 3, padding=1)
+        self.ordered = ordered
+        self.intro = Conv2d(img_channel, width, 3, padding=1, ordered=ordered)
+        self.ending = Conv2d(width, img_channel, 3, padding=1, ordered=ordered)
         self.encoders = nn.ModuleList()
         self.downs = nn.ModuleList()
         self.ups = nn.ModuleList()
@@ -74,16 +79,16 @@ class NAFNet(nn.Module):
 
         channels = width
         for blocks in enc_blk_nums:
-            self.encoders.append(nn.Sequential(*[NAFBlock(channels) for _ in range(blocks)]))
-            self.downs.append(nn.Conv2d(channels, channels * 2, 2, stride=2))
+            self.encoders.append(nn.Sequential(*[NAFBlock(channels, ordered=ordered) for _ in range(blocks)]))
+            self.downs.append(Conv2d(channels, channels * 2, 2, stride=2, ordered=ordered))
             channels *= 2
-        self.middle_blks = nn.Sequential(*[NAFBlock(channels) for _ in range(middle_blk_num)])
+        self.middle_blks = nn.Sequential(*[NAFBlock(channels, ordered=ordered) for _ in range(middle_blk_num)])
         for blocks in dec_blk_nums:
             self.ups.append(nn.Sequential(
-                nn.Conv2d(channels, channels * 2, 1, bias=False), nn.PixelShuffle(2),
+                PointwiseConv2d(channels, channels * 2, bias=False, ordered=ordered), nn.PixelShuffle(2),
             ))
             channels //= 2
-            self.decoders.append(nn.Sequential(*[NAFBlock(channels) for _ in range(blocks)]))
+            self.decoders.append(nn.Sequential(*[NAFBlock(channels, ordered=ordered) for _ in range(blocks)]))
         self.padder_size = 2 ** len(self.encoders)
 
     def check_image_size(self, x):
@@ -95,6 +100,9 @@ class NAFNet(nn.Module):
 
     def execute(self, inp):
         """例如输入 (1, 3, 79, 113) 时补到 80×128，最后裁回 79×113。"""
+        if self.ordered and (self.training or not jt.flags.no_grad or not jt.flags.use_cuda
+                             or str(inp.dtype) != "float32"):
+            raise ValueError("固定累加顺序前向要求 CUDA FP32、eval() 和 no_grad()")
         height, width = inp.shape[-2:]
         padded = self.check_image_size(inp)
         x = self.intro(padded)
@@ -143,4 +151,4 @@ class NAFNetLocal(NAFNet):
             feature_w = padded_w // (2 ** level)
             window = (feature_h * base_h // train_h, feature_w * base_w // train_w)
             for block in stage:
-                block.sca.add_module("0", LocalAvgPool2d(window))
+                block.sca.add_module("0", LocalAvgPool2d(window, ordered=self.ordered))

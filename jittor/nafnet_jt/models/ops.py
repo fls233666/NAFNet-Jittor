@@ -1,8 +1,57 @@
 # NAFNet LayerNorm2d 和 SimpleGate 改编自 megvii-research/NAFNet。
-# Copyright (c) 2022 megvii-model. All Rights Reserved. 许可证见 仓库根目录的 LICENSE。
+# Copyright (c) 2022 megvii-model. All Rights Reserved. 许可证见 pytorch/LICENSE。
 """NAFBlock 使用的通道归一化和门控。"""
 
 import jittor as jt
+from jittor import nn
+
+from . import ordered_fp32
+
+
+class Conv2d(nn.Conv2d):
+    """保留 Jittor 的参数和默认卷积，可选择固定累加顺序用于 FP32 前向对照。"""
+
+    def __init__(self, *args, ordered=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.ordered = ordered
+
+    def execute(self, x):
+        """输入和输出为 NCHW 张量，固定顺序模式要求 CUDA FP32。"""
+        if self.ordered:
+            if self.dilation != (1, 1) or (self.groups != 1 and not self.is_depthwise_conv):
+                raise ValueError("固定累加顺序模式支持无膨胀的标准卷积和逐通道卷积")
+            return ordered_fp32.convolution(
+                x, self.weight, self.bias, self.stride, self.padding, self.is_depthwise_conv,
+            )
+        return super().execute(x)
+
+
+class PointwiseConv2d(Conv2d):
+    """对 NCHW 的每个位置做独立的通道矩阵乘法，保留标准 1×1 卷积参数。"""
+
+    def __init__(self, in_channels, out_channels, bias=True, ordered=False):
+        super().__init__(in_channels, out_channels, 1, bias=bias, ordered=ordered)
+
+    def execute(self, x):
+        """输入 (N, Cin, H, W)，输出 (N, Cout, H, W)。"""
+        if self.ordered:
+            return super().execute(x)
+        batch, channels, height, width = x.shape
+        # 相同权重作用在每张图上。CUDA bmm 可直接调用 Jittor 的 cuBLAS 实现。
+        pixels = x.reshape(batch, channels, height * width)
+        matrix = self.weight.reshape(1, self.out_channels, self.in_channels)
+        matrix = matrix.broadcast((batch, self.out_channels, self.in_channels))
+        output = nn.bmm(matrix, pixels).reshape(batch, self.out_channels, height, width)
+        if self.bias is not None:
+            output = output + self.bias.reshape(1, -1, 1, 1)
+        return output
+
+
+class GlobalAvgPool2d(nn.Module):
+    """将 FP32 NCHW 的空间维归约为 1×1，用于固定顺序前向。"""
+
+    def execute(self, x):
+        return ordered_fp32.spatial_mean(x)
 
 
 class LayerNorm2d(jt.Module):
@@ -12,16 +61,19 @@ class LayerNorm2d(jt.Module):
     例如 LayerNorm2d(32) 接收 (N, 32, H, W) 的特征。
     """
 
-    def __init__(self, channels, eps=1e-6):
+    def __init__(self, channels, eps=1e-6, ordered=False):
         super().__init__()
         self.weight = jt.ones((channels,), dtype="float32")
         self.bias = jt.zeros((channels,), dtype="float32")
         self.eps = eps
+        self.ordered = ordered
 
     def execute(self, x):
         """使用总体方差和 Jittor 原生自动微分。"""
         if x.ndim != 4 or x.shape[1] != self.weight.shape[0]:
             raise ValueError(f"LayerNorm2d: 预期 NCHW 且 C={self.weight.shape[0]}，实际 {x.shape}")
+        if self.ordered:
+            return ordered_fp32.channel_normalization(x, self.weight, self.bias, self.eps)
         batch, channels, height, width = x.shape
         if channels % 4 == 0:
             # 沿通道交错成四组再相加，对应参考 CUDA 归约的分组。

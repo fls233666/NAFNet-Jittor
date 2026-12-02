@@ -3,3 +3,11 @@ __pycache__/
 .venv/
 /artifacts/
 /datasets/
+
+/pytorch/
+.pytest_cache/
+/checkpoints/
+/runs/
+*.pkl
+*.pth
+*.npz

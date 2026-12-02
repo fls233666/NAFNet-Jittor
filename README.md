@@ -34,3 +34,30 @@ LD_LIBRARY_PATH="/usr/lib/wsl/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" \
   use_cutt=0 use_cutlass=0 FIX_TORCH_ERROR=0 NVIDIA_TF32_OVERRIDE=0 \
   NAFNET_JITTOR_CUDA_ARCH=120 python -u -m unittest discover -s tests -v
 ```
+
+## Phase 3 权重转换和推理
+
+使用迁移工作区的 PyTorch 环境从 GoPro-width32 checkpoint 导出 `pretrained_weights.npz` 和同名 `.manifest.json`，放入 `artifacts/baseline/`。转换脚本校验张量名、shape、dtype 和数量，并重新读取生成的 Jittor 权重逐字节核对。seed 42 的随机初值也可通过同一入口转换，使用独立的文件名。
+
+在仓库根目录运行下面的命令。推理和前向对齐使用前一节的 CUDA 环境变量。
+
+```bash
+export FIX_TORCH_ERROR=0
+phase3=artifacts/alignment/phase3
+python jittor/convert_weights.py \
+  --input artifacts/baseline/pretrained_weights.npz --output "$phase3/pretrained_weights.pkl"
+
+python jittor/demo.py --weights "$phase3/pretrained_weights.pkl" \
+  --input path/to/blur.png --output "$phase3/restored.png"
+
+python jittor/export_reference.py --config configs/phase3_forward.yml \
+  --output "$phase3/repro_forward"
+
+python jittor/evaluate.py --weights "$phase3/pretrained_weights.pkl" \
+  --dataset datasets/GoPro/test --manifest artifacts/baseline/dataset_manifest.json \
+  --output "$phase3/repro_gopro" --save-images
+```
+
+前向验收依赖配置列出的参考 NPZ、权重和清单。准备好对应文件后，`phase3_forward.yml` 会启用固定 FP32 累加顺序，输出原始张量和逐层 CSV。实测 8 个固定用例的原始输出和 240 个中间张量逐元素一致。 [前向配置](configs/phase3_forward.yml)
+
+GoPro 评估读取配对的 `input.lmdb` 和 `target.lmdb` 并输出逐图 CSV。正式验收用固定的官方 BasicSR 指标对两边的恢复 PNG 评分，再用 `tools/compare_gopro.py` 按图像 ID 对照。Jittor 常规 FP32 推理在 1,111 张 720×1280 整图上得到平均 PSNR 32.870477 dB 和 SSIM 0.96058157。Jittor 独立评估使用 NumPy/OpenCV 的 3D SSIM，低对比度样本的分数可与官方实现有差异。 [逐图对照脚本](tools/compare_gopro.py)

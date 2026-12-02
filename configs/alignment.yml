@@ -1,0 +1,11 @@
+operator:
+  atol: 1.0e-5
+  rtol: 1.0e-4
+network_output:
+  mae: 1.0e-5
+  max_abs: 1.0e-3
+gradient:
+  near_zero_reference_max_abs: 1.0e-6
+  near_zero_error_max_abs: 1.0e-6
+  relative_l2: 1.0e-3
+  cosine: 0.999

@@ -1,7 +1,6 @@
 """使用 Jittor + NumPy/OpenCV 逐张评估 GoPro 测试集。"""
 
 import argparse
-from contextlib import closing
 import csv
 import os
 from pathlib import Path
@@ -9,15 +8,27 @@ import sys
 import time
 
 import cv2
-import lmdb
 import numpy as np
 
-from nafnet_jt.inference import decode_image, image_to_model, predict, restoration_model
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from nafnet_jt.inference import predict, restoration_model
 from nafnet_jt.runtime import configure_cuda
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.artifact_io import read_json, sha256, write_json
+from tools.gopro_data import PairedLMDB, image_to_model
 from tools.metrics import psnr, ssim, tensor2img
+
+
+def score_pair(model, blurry, target, image_id):
+    """以 eval/no-grad 整图推理，返回 BGR uint8 恢复图和两项公共指标。"""
+    if blurry.shape != (720, 1280, 3) or target.shape != blurry.shape:
+        raise ValueError(f"{image_id}: 预期 720×1280 整图，实际 {blurry.shape} / {target.shape}")
+    restored = tensor2img(predict(model, image_to_model(blurry)))
+    image_psnr, image_ssim = psnr(restored, target), ssim(restored, target)
+    if not (np.isfinite(image_ssim) and (np.isfinite(image_psnr) or image_psnr == np.inf)):
+        raise ValueError(f"{image_id}: 指标非有限 {image_psnr} / {image_ssim}")
+    return restored, image_psnr, image_ssim
 
 
 def evaluate(args):
@@ -41,32 +52,18 @@ def evaluate(args):
     print(f"GoPro {len(ids)} 张整图，权重 {args.weights}", flush=True)
     if args.save_images:
         (args.output / "restored").mkdir()
-    options = dict(readonly=True, lock=False, readahead=False)
     scores = []
     started = time.perf_counter()
-    with (closing(lmdb.open(str(input_path), **options)) as input_db,
-          closing(lmdb.open(str(target_path), **options)) as target_db,
-          input_db.begin() as input_txn, target_db.begin() as target_txn,
+    with (PairedLMDB(input_path, target_path) as dataset,
           (args.output / "jittor_image_metrics.csv").open("x", newline="", encoding="utf-8") as stream):
         writer = csv.DictWriter(stream, fieldnames=["image_id", "height", "width", "inference_mode", "psnr", "ssim"])
         writer.writeheader()
         for index, image_id in enumerate(ids, start=1):
-            image_key = image_id.encode("ascii")
-            blurry, sharp = input_txn.get(image_key), target_txn.get(image_key)
-            if blurry is None or sharp is None:
-                raise ValueError(f"{image_id}: GoPro LMDB 缺少图像对")
-            image = image_to_model(decode_image(blurry, image_id))
-            target = decode_image(sharp, image_id)
-            if image.shape[-2:] != (720, 1280) or target.shape != (720, 1280, 3):
-                raise ValueError(f"{image_id}: 预期 720×1280 整图，实际 {image.shape} / {target.shape}")
-            restored = tensor2img(predict(model, image))
+            restored, image_psnr, image_ssim = score_pair(model, *dataset.read(image_id), image_id)
             if args.save_images:
                 path = args.output / "restored" / f"{image_id}.png"
                 if not cv2.imwrite(str(path), restored, [cv2.IMWRITE_PNG_COMPRESSION, 1]):
                     raise OSError(f"无法保存 {path}")
-            image_psnr, image_ssim = psnr(restored, target), ssim(restored, target)
-            if not np.isfinite([image_psnr, image_ssim]).all():
-                raise ValueError(f"{image_id}: 指标非有限 {image_psnr} / {image_ssim}")
             scores.append((image_psnr, image_ssim))
             writer.writerow(dict(image_id=image_id, height=720, width=1280, inference_mode="whole_image",
                                  psnr=image_psnr, ssim=image_ssim))

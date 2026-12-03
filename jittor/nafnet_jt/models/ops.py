@@ -23,6 +23,24 @@ class Conv2d(nn.Conv2d):
             return ordered_fp32.convolution(
                 x, self.weight, self.bias, self.stride, self.padding, self.is_depthwise_conv,
             )
+        if self.training and jt.flags.use_cuda and not jt.flags.no_grad and self.groups == 1:
+            # Jittor 1.3.11 的广播卷积反向在 CUDA 上会生成非法访存。
+            # 用 unfold 生成每个空间窗口，矩阵乘法沿 C、KH、KW 三轴求和。
+            batch, _, height, width = x.shape
+            kernel_h, kernel_w = self.kernel_size
+            stride_h, stride_w = self.stride
+            pad_h, pad_w = self.padding
+            dilation_h, dilation_w = self.dilation
+            out_h = (height + 2 * pad_h - dilation_h * (kernel_h - 1) - 1) // stride_h + 1
+            out_w = (width + 2 * pad_w - dilation_w * (kernel_w - 1) - 1) // stride_w + 1
+            patches = nn.unfold(x, self.kernel_size, self.dilation, self.padding, self.stride)
+            channels = self.in_channels * kernel_h * kernel_w
+            weights = self.weight.reshape(1, self.out_channels, channels)
+            weights = weights.broadcast((batch, self.out_channels, channels))
+            output = nn.bmm(weights, patches).reshape(batch, self.out_channels, out_h, out_w)
+            if self.bias is not None:
+                output = output + self.bias.reshape(1, -1, 1, 1)
+            return output
         return super().execute(x)
 
 

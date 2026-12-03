@@ -1,6 +1,5 @@
 """图像解码、RGB NCHW 转换及 Jittor 整图推理。"""
 
-import cv2
 import jittor as jt
 import numpy as np
 
@@ -8,18 +7,7 @@ from .checkpoint import load_weights
 from .models import NAFNetLocal
 
 
-def decode_image(data, source):
-    """将压缩图像字节解码为 HWC BGR uint8。"""
-    image = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
-    if image is None:
-        raise ValueError(f"{source}: 图像解码失败")
-    return image
-
-
-def image_to_model(image):
-    """将 HWC BGR uint8 转为 (1, 3, H, W) RGB FP32 [0,1]。"""
-    rgb = image[:, :, ::-1].transpose(2, 0, 1)[None]
-    return np.ascontiguousarray(rgb, dtype=np.float32) / np.float32(255)
+from tools.gopro_data import decode_image, image_to_model
 
 
 def restoration_model(weights, *, ordered=False):

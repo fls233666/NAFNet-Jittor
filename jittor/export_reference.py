@@ -12,10 +12,11 @@ import jittor as jt
 import numpy as np
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from nafnet_jt.inference import predict, restoration_model
 from nafnet_jt.runtime import configure_cuda
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.artifact_io import read_json, sha256, write_json
 from tools.metrics import tensor2img
 

@@ -15,3 +15,22 @@ gradient:
   near_zero_error_max_abs: 1.0e-6
   relative_l2: 1.0e-3
   cosine: 0.999
+loss:
+  max_abs: 1.0e-4
+update:
+  near_zero_reference_max_abs: 1.0e-6
+  max_abs: 1.0e-6
+  relative_l2: 1.0e-2
+optimizer_moment:
+  atol: 1.0e-7
+  rtol: 1.0e-3
+scheduler:
+  max_abs: 1.0e-9
+short_train:
+  final_window: 100
+  loss_mean_abs_target: 0.1
+  psnr_abs_target: 0.1
+resume:
+  loss_max_abs: 1.0e-4
+  parameter_max_abs: 1.0e-6
+  moment_max_abs: 1.0e-7

@@ -88,3 +88,65 @@ CUBLAS_WORKSPACE_CONFIG=:4096:8 python -u pytorch/migration_tools/train_referenc
 ```
 
 `configs/smoke.yml` 用于 4 步组件验收。`configs/gopro_single_gpu.yml` 的裁剪尺寸为 256×256，学习率按 1,000 步配置。可传入 `--max-steps 2` 做限步探测，同时保留原调度参数。两份配置均使用 256×256 的 Local 参考尺寸。 [Smoke 配置](configs/smoke.yml) · [单卡配置](configs/gopro_single_gpu.yml)
+
+## Phase 5 反向与短程训练对齐
+
+用两个独立的 CUDA FP32 进程比较 GoPro 训练。先在非零 `beta/gamma` 的 NAFBlock 上比较梯度，再对完整 width32 比较第 1、10 步的原始输出、Loss、裁剪前后梯度、AdamW 动量和实际参数增量。后续实验用固定的 64×64 裁剪重复 100 步，另用 1,000 个真实 128×128 裁剪各训练 1,000 步。真实序列的第 500、1,000 步验证使用清单中的前 20 张 GoPro 测试整图和双方共用的 NumPy/OpenCV 指标。阈值和近零规则见 [alignment.yml](configs/alignment.yml)。
+
+从仓库根目录生成共享样本计划。在已有的两个框架环境中顺序运行，Jittor 使用前文的 CUDA 设置，两套环境均设置 `CUBLAS_WORKSPACE_CONFIG=:4096:8`。已有实验使用过下列路径。复验时指定新的证据目录，并在 Phase 5 YAML 的 `logging.run_root` 中指定新的运行目录，让两框架的同名运行记录写到同一个新根目录。
+
+```bash
+p=artifacts/alignment/phase5
+runs=artifacts/runs
+mkdir -p "$p"
+python tools/phase5_data.py --config configs/phase5_fixed.yml --fixed-batch --output "$p/fixed_plan.json"
+python tools/phase5_data.py --config configs/phase5_gopro.yml --output "$p/gopro_plan.json"
+
+# PyTorch，再切换到 Jittor
+python pytorch/migration_tools/align_block.py --output "$p/torch_block"
+python jittor/align_block.py --fixture "$p/torch_block/fixture.npz" --output "$p/jittor_block"
+
+# Jittor 固定批次
+python -u jittor/train.py --config configs/phase5_fixed.yml --sample-plan "$p/fixed_plan.json" \
+  --snapshot-step 1 --snapshot-step 10 --run-id phase5_jittor_fixed
+
+# 切换到 PyTorch
+torch_train=(python -u pytorch/migration_tools/train_reference.py
+  --train-input datasets/GoPro/train/blur_crops.lmdb
+  --train-target datasets/GoPro/train/sharp_crops.lmdb
+  --initial-weights artifacts/baseline/initial_weights.npz)
+"${torch_train[@]}" --sample-plan "$p/fixed_plan.json" --steps 100 --schedule-steps 100 \
+  --snapshot-step 1 --snapshot-step 10 --checkpoint-every 50 --output "$runs/phase5_torch_fixed"
+"${torch_train[@]}" --sample-plan "$p/gopro_plan.json" --steps 1000 --schedule-steps 1000 \
+  --snapshot-step 0 --checkpoint-every 500 --validation-root datasets/GoPro/test \
+  --manifest artifacts/baseline/dataset_manifest.json --validation-every 500 --validation-images 20 \
+  --output "$runs/phase5_torch_gopro"
+
+# Jittor 真实序列
+python -u jittor/train.py --config configs/phase5_gopro.yml --sample-plan "$p/gopro_plan.json" \
+  --run-id phase5_jittor_gopro
+```
+
+从第 50 步 checkpoint 启动独立进程，比较后续 50 步以及最终参数和优化器状态。Jittor 的续训复验使用 `phase5_resume.yml`，启用无重叠切片和矩阵乘法的训练卷积，以消除原有卷积反向的原子加法引入的累加顺序变化。该配置的第 1、10 步也与 PyTorch 参考逐参数对照。各框架分别运行自己的续训及验收命令。最后用两套环境之一运行公共比较工具，绘图使用含 Matplotlib 的 `nafnet_jittor` 环境。
+
+```bash
+# PyTorch
+"${torch_train[@]}" --sample-plan "$p/fixed_plan.json" --steps 100 --schedule-steps 100 \
+  --checkpoint-every 50 --resume "$runs/phase5_torch_fixed/training_step_000050.pt" \
+  --output "$runs/phase5_torch_resume"
+python pytorch/migration_tools/check_resume.py --continuous "$runs/phase5_torch_fixed" \
+  --resumed "$runs/phase5_torch_resume" --output "$p/torch_resume.json"
+
+# Jittor
+python -u jittor/train.py --config configs/phase5_resume.yml --sample-plan "$p/fixed_plan.json" \
+  --snapshot-step 1 --snapshot-step 10 --run-id phase5_jittor_stable_fixed
+python -u jittor/train.py --config configs/phase5_resume.yml --run-id phase5_jittor_stable_resume \
+  --resume "$runs/phase5_jittor_stable_fixed/checkpoints/training_step_000050.pkl"
+python jittor/check_resume.py --continuous "$runs/phase5_jittor_stable_fixed" \
+  --resumed "$runs/phase5_jittor_stable_resume" --output "$p/jittor_resume_stable.json"
+
+python tools/compare_alignment.py --reference "$p" --runs "$runs" --output "$p/final" \
+  --jittor-resume-report "$p/jittor_resume_stable.json" \
+  --jittor-resume-snapshots "$runs/phase5_jittor_stable_fixed"
+python tools/plot_results.py --artifacts "$p/final"
+```

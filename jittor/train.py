@@ -13,6 +13,7 @@ import time
 
 import cv2
 import jittor as jt
+import numpy as np
 import yaml
 
 # 共享工具位于仓库根目录，入口也可在 jittor/ 目录直接执行。
@@ -25,6 +26,7 @@ from nafnet_jt.data import (make_plan, read_microbatches, save_fixture, test_dat
                             train_dataset, validate_plan)
 from nafnet_jt.losses import PSNRLoss
 from nafnet_jt.models import NAFNetLocal
+from nafnet_jt.models.ops import Conv2d
 from nafnet_jt.runtime import configure_cuda
 from nafnet_jt.training import AdamW, CosineSchedule, train_update
 from tools.artifact_io import read_json, sha256, write_json
@@ -131,6 +133,10 @@ def run_training(args):
     seed = experiment["seed"]
     jt.set_global_seed(seed)
     model = NAFNetLocal(**config["model"]).train()
+    if train.get("deterministic_conv", False):
+        for layer in model.modules():
+            if isinstance(layer, Conv2d):
+                layer.deterministic_backward = True
     parameters = dict(model.named_parameters())
     optimizer = AdamW(parameters.values(), lr=schedule.base_lr, betas=train["betas"],
                       eps=train["epsilon"], weight_decay=train["weight_decay"])
@@ -154,14 +160,16 @@ def run_training(args):
                 runtime["initial_model_sha256"] = sha256(Path(initial))
         if end <= start:
             raise ValueError(f"结束步数 {end} 必须大于断点步数 {start}")
+        if any(not start < step <= end for step in args.snapshot_step):
+            raise ValueError(f"--snapshot-step 必须在 ({start}, {end}]")
         jt.sync_all(True)
         write_metadata(run, args, config, runtime, start, validation_ids)
         train_steps(run, args.run_id, config, model, optimizer, criterion, schedule,
-                    dataset, plan, validation_ids, start, cursor, end)
+                    dataset, plan, validation_ids, start, cursor, end, args.snapshot_step)
 
 
 def train_steps(run, run_id, config, model, optimizer, criterion, schedule,
-                dataset, plan, validation_ids, start, cursor, end):
+                dataset, plan, validation_ids, start, cursor, end, snapshot_steps):
     """逐步落盘训练指标，在 update 边界保存权重与训练状态。"""
     train, data, logs = (config[k] for k in ("train", "data", "logging"))
     training_fields = ("run_id", "framework", "step", "epoch", "samples_seen", "loss", "lr",
@@ -191,8 +199,13 @@ def train_steps(run, run_id, config, model, optimizer, criterion, schedule,
                 data_time = time.perf_counter() - data_started
                 if cursor == 0:
                     save_fixture(run / "first_update.npz", batches)
+                snapshot = {} if step in snapshot_steps else None
                 result = train_update(model, optimizer, criterion, batches, schedule.lr_at(step),
-                                      train["grad_clip_norm"], config["experiment"]["seed"], step)
+                                      train["grad_clip_norm"], config["experiment"]["seed"], step,
+                                      snapshot=snapshot)
+                if snapshot is not None:
+                    with (run / f"update_{step:04d}.npz").open("xb") as stream:
+                        np.savez(stream, **snapshot)
                 cursor += 1
                 row = dict(run_id=run_id, framework="jittor", step=step, epoch=update["microbatches"][-1][-1]["epoch"],
                            samples_seen=cursor * samples_per_step, data_time_s=data_time,
@@ -231,6 +244,8 @@ def main():
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--resume", type=Path, help="已有的 training_step_*.pkl")
     parser.add_argument("--sample-plan", type=Path)
+    parser.add_argument("--snapshot-step", type=int, action="append", default=[],
+                        help="导出该步的输出、梯度、更新量和动量，可重复指定")
     parser.add_argument("--seed", type=int)
     parser.add_argument("--max-steps", type=int, help="本次运行停止时的全局 optimizer step")
     parser.add_argument("--cuda-arch", type=int, default=os.environ.get("NAFNET_JITTOR_CUDA_ARCH"))

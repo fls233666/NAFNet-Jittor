@@ -112,7 +112,7 @@ def microbatch_seed(seed, update, micro_step):
     return int(sequence.generate_state(1)[0]) & 0x7FFFFFFF
 
 
-def train_update(model, optimizer, criterion, batches, lr, grad_clip_norm, seed, update):
+def train_update(model, optimizer, criterion, batches, lr, grad_clip_norm, seed, update, *, snapshot=None):
     """完成一轮反向和单次 AdamW，按有效样本数归一化 microbatch。"""
     sample_count = sum(blurred.shape[0] for blurred, _ in batches)
     if not sample_count:
@@ -120,20 +120,51 @@ def train_update(model, optimizer, criterion, batches, lr, grad_clip_norm, seed,
     optimizer.lr = lr
     optimizer.zero_grad()
     loss_sum = 0.0
+    if snapshot is not None:
+        parameters = dict(model.named_parameters())
+        initial = {name: param.numpy().copy() for name, param in parameters.items()}
+        outputs = []
     started = time.perf_counter()
     for index, (blurred, sharp) in enumerate(batches):
         jt.set_seed(microbatch_seed(seed, update, index))
         image = jt.array(blurred).stop_grad()
         target = jt.array(sharp).stop_grad()
-        loss = criterion(model(image), target)
+        prediction = model(image)
+        loss = criterion(prediction, target)
         weight = blurred.shape[0] / sample_count
         value = float(loss.item())
         if not math.isfinite(value):
             raise ValueError(f"第 {update} 步 microbatch {index + 1} 的 Loss 非有限 {value}")
         loss_sum += value * weight
         optimizer.backward(loss * weight)
+        if snapshot is not None:
+            outputs.append(prediction.numpy().copy())
+    if snapshot is not None:
+        snapshot["input"] = np.concatenate([images for images, _ in batches])
+        snapshot["target"] = np.concatenate([targets for _, targets in batches])
+        snapshot["output"] = np.concatenate(outputs)
+        snapshot["loss"] = np.float32(loss_sum)
+        for name, param in parameters.items():
+            if not param.is_stop_grad():
+                snapshot[f"grad_before.{name}"] = param.opt_grad(optimizer).numpy().copy()
     before, after = clip_gradients(optimizer, grad_clip_norm)
+    if snapshot is not None:
+        for name, param in parameters.items():
+            if not param.is_stop_grad():
+                snapshot[f"grad_after.{name}"] = param.opt_grad(optimizer).numpy().copy()
     optimizer.step()
     jt.sync_all(True)
+    if snapshot is not None:
+        group = optimizer.param_groups[0]
+        for index, (name, param) in enumerate(parameters.items()):
+            snapshot[f"delta.{name}"] = param.numpy() - initial[name]
+            snapshot[f"m.{name}"] = group["m"][index].numpy().copy()
+            snapshot[f"v.{name}"] = group["values"][index].numpy().copy()
+            snapshot[f"step.{name}"] = np.int64(optimizer.parameter_steps[index])
+        snapshot["lr"] = np.float64(lr)
+        snapshot["norm_before"] = np.float64(before)
+        snapshot["norm_after"] = np.float64(after)
+        snapshot["clip_coefficient"] = np.float64(1 if grad_clip_norm is None else
+                                                 min(1, grad_clip_norm / (before + 1e-6)))
     return dict(loss=loss_sum, lr=lr, grad_norm_before=before, grad_norm_after=after,
                 step_time_s=time.perf_counter() - started)

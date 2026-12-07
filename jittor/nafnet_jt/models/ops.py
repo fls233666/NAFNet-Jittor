@@ -14,6 +14,7 @@ class Conv2d(nn.Conv2d):
     def __init__(self, *args, ordered=False, **kwargs):
         super().__init__(*args, **kwargs)
         self.ordered = ordered
+        self.deterministic_backward = False
 
     def execute(self, x):
         """输入和输出为 NCHW 张量，固定顺序模式要求 CUDA FP32。"""
@@ -23,25 +24,48 @@ class Conv2d(nn.Conv2d):
             return ordered_fp32.convolution(
                 x, self.weight, self.bias, self.stride, self.padding, self.is_depthwise_conv,
             )
-        if self.training and jt.flags.use_cuda and not jt.flags.no_grad and self.groups == 1:
-            # Jittor 1.3.11 的广播卷积反向在 CUDA 上会生成非法访存。
-            # 用 unfold 生成每个空间窗口，矩阵乘法沿 C、KH、KW 三轴求和。
-            batch, _, height, width = x.shape
-            kernel_h, kernel_w = self.kernel_size
-            stride_h, stride_w = self.stride
-            pad_h, pad_w = self.padding
-            dilation_h, dilation_w = self.dilation
-            out_h = (height + 2 * pad_h - dilation_h * (kernel_h - 1) - 1) // stride_h + 1
-            out_w = (width + 2 * pad_w - dilation_w * (kernel_w - 1) - 1) // stride_w + 1
-            patches = nn.unfold(x, self.kernel_size, self.dilation, self.padding, self.stride)
-            channels = self.in_channels * kernel_h * kernel_w
-            weights = self.weight.reshape(1, self.out_channels, channels)
-            weights = weights.broadcast((batch, self.out_channels, channels))
-            output = nn.bmm(weights, patches).reshape(batch, self.out_channels, out_h, out_w)
-            if self.bias is not None:
-                output = output + self.bias.reshape(1, -1, 1, 1)
-            return output
+        if self.training and jt.flags.use_cuda and not jt.flags.no_grad:
+            if self.groups == 1 or (self.is_depthwise_conv and self.deterministic_backward):
+                return self._matrix_convolution(x)
         return super().execute(x)
+
+    def _matrix_convolution(self, x):
+        # 普通 CUDA 训练走矩阵乘法，避开 Jittor 广播卷积反向的非法访存。
+        batch, channels, height, width = x.shape
+        kernel_h, kernel_w = self.kernel_size
+        stride_h, stride_w = self.stride
+        pad_h, pad_w = self.padding
+        dilation_h, dilation_w = self.dilation
+        out_h = (height + 2 * pad_h - dilation_h * (kernel_h - 1) - 1) // stride_h + 1
+        out_w = (width + 2 * pad_w - dilation_w * (kernel_w - 1) - 1) // stride_w + 1
+        area = kernel_h * kernel_w
+        positions = out_h * out_w
+        if self.deterministic_backward:
+            # 每个卷积偏移的切片内部无地址重叠。自动微分先还原各切片，
+            # 再合并梯度，避免 unfold 和原生 depthwise 反向中的 CUDA 原子加法。
+            padded = nn.pad(x, (pad_w, pad_w, pad_h, pad_h)) if pad_h or pad_w else x
+            windows = []
+            for row in range(kernel_h):
+                top = row * dilation_h
+                for column in range(kernel_w):
+                    left = column * dilation_w
+                    windows.append(padded[:, :, top:top + out_h * stride_h:stride_h,
+                                          left:left + out_w * stride_w:stride_w])
+            patches = jt.stack(windows, dim=2)
+        else:
+            patches = nn.unfold(x, self.kernel_size, self.dilation, self.padding, self.stride)
+        if self.is_depthwise_conv:
+            patches = patches.reshape(batch * channels, area, positions)
+            weights = self.weight.reshape(1, channels, area).broadcast((batch, channels, area))
+            weights = weights.reshape(batch * channels, 1, area)
+        else:
+            patches = patches.reshape(batch, channels * area, positions)
+            weights = self.weight.reshape(1, self.out_channels, channels * area)
+            weights = weights.broadcast((batch, self.out_channels, channels * area))
+        output = nn.bmm(weights, patches).reshape(batch, self.out_channels, out_h, out_w)
+        if self.bias is not None:
+            output = output + self.bias.reshape(1, -1, 1, 1)
+        return output
 
 
 class PointwiseConv2d(Conv2d):

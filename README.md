@@ -23,7 +23,7 @@ PYTHON
 
 ## GPU 对齐测试
 
-测试依赖 NumPy、PyYAML、已有的 Jittor CUDA 环境和迁移工作区中导出的参考 NPZ。将相关参考文件放入仓库根目录的 `artifacts/baseline/` 和 `artifacts/alignment/phase2/`。预期路径见 [test_phase2.py](jittor/tests/test_phase2.py)，验收阈值见 [alignment.yml](configs/alignment.yml)。
+测试依赖 NumPy、PyYAML、已有的 Jittor CUDA 环境和迁移工作区中导出的参考 NPZ。将相关参考文件放入仓库根目录的 `artifacts/baseline/` 和 `artifacts/alignment/phase2/`。预期路径见 [test_operator_alignment.py](jittor/tests/test_operator_alignment.py)，验收阈值见 [alignment.yml](configs/alignment.yml)。
 
 对于已验证的 WSL、CUDA 12.8、Jittor 1.3.11 和 RTX 5060 环境，在 `jittor/` 目录执行以下命令。其他 GPU 应按本机情况配置架构和 CUDA 路径。
 
@@ -50,7 +50,7 @@ python jittor/convert_weights.py \
 python jittor/demo.py --weights "$phase3/pretrained_weights.pkl" \
   --input path/to/blur.png --output "$phase3/restored.png"
 
-python jittor/export_reference.py --config configs/phase3_forward.yml \
+python jittor/export_reference.py --config configs/gopro_forward_alignment.yml \
   --output "$phase3/repro_forward"
 
 python jittor/evaluate.py --weights "$phase3/pretrained_weights.pkl" \
@@ -58,7 +58,7 @@ python jittor/evaluate.py --weights "$phase3/pretrained_weights.pkl" \
   --output "$phase3/repro_gopro" --save-images
 ```
 
-前向验收依赖配置列出的参考 NPZ、权重和清单。准备好对应文件后，`phase3_forward.yml` 会启用固定 FP32 累加顺序，输出原始张量和逐层 CSV。实测 8 个固定用例的原始输出和 240 个中间张量逐元素一致。 [前向配置](configs/phase3_forward.yml)
+前向验收依赖配置列出的参考 NPZ、权重和清单。准备好对应文件后，`gopro_forward_alignment.yml` 会启用固定 FP32 累加顺序，输出原始张量和逐层 CSV。实测 8 个固定用例的原始输出和 240 个中间张量逐元素一致。 [前向配置](configs/gopro_forward_alignment.yml)
 
 GoPro 评估读取配对的 `input.lmdb` 和 `target.lmdb` 并输出逐图 CSV。正式验收用固定的官方 BasicSR 指标对两边的恢复 PNG 评分，再用 `tools/compare_gopro.py` 按图像 ID 对照。Jittor 常规 FP32 推理在 1,111 张 720×1280 整图上得到平均 PSNR 32.870477 dB 和 SSIM 0.96058157。Jittor 独立评估使用 NumPy/OpenCV 的 3D SSIM，低对比度样本的分数可与官方实现有差异。 [逐图对照脚本](tools/compare_gopro.py)
 
@@ -99,15 +99,15 @@ CUBLAS_WORKSPACE_CONFIG=:4096:8 python -u pytorch/migration_tools/train_referenc
 p=artifacts/alignment/phase5
 runs=artifacts/runs
 mkdir -p "$p"
-python tools/phase5_data.py --config configs/phase5_fixed.yml --fixed-batch --output "$p/fixed_plan.json"
-python tools/phase5_data.py --config configs/phase5_gopro.yml --output "$p/gopro_plan.json"
+python tools/prepare_sample_plan.py --config configs/fixed_batch_alignment.yml --fixed-batch --output "$p/fixed_plan.json"
+python tools/prepare_sample_plan.py --config configs/gopro_training_alignment.yml --output "$p/gopro_plan.json"
 
 # PyTorch，再切换到 Jittor
 python pytorch/migration_tools/align_block.py --output "$p/torch_block"
 python jittor/align_block.py --fixture "$p/torch_block/fixture.npz" --output "$p/jittor_block"
 
 # Jittor 固定批次
-python -u jittor/train.py --config configs/phase5_fixed.yml --sample-plan "$p/fixed_plan.json" \
+python -u jittor/train.py --config configs/fixed_batch_alignment.yml --sample-plan "$p/fixed_plan.json" \
   --snapshot-step 1 --snapshot-step 10 --run-id phase5_jittor_fixed
 
 # 切换到 PyTorch
@@ -123,11 +123,11 @@ torch_train=(python -u pytorch/migration_tools/train_reference.py
   --output "$runs/phase5_torch_gopro"
 
 # Jittor 真实序列
-python -u jittor/train.py --config configs/phase5_gopro.yml --sample-plan "$p/gopro_plan.json" \
+python -u jittor/train.py --config configs/gopro_training_alignment.yml --sample-plan "$p/gopro_plan.json" \
   --run-id phase5_jittor_gopro
 ```
 
-从第 50 步 checkpoint 启动独立进程，比较后续 50 步以及最终参数和优化器状态。Jittor 的续训复验使用 `phase5_resume.yml`，启用无重叠切片和矩阵乘法的训练卷积，以消除原有卷积反向的原子加法引入的累加顺序变化。该配置的第 1、10 步也与 PyTorch 参考逐参数对照。各框架分别运行自己的续训及验收命令。最后用两套环境之一运行公共比较工具，绘图使用含 Matplotlib 的 `nafnet_jittor` 环境。
+从第 50 步 checkpoint 启动独立进程，比较后续 50 步以及最终参数和优化器状态。Jittor 的续训复验使用 `resume_alignment.yml`，启用无重叠切片和矩阵乘法的训练卷积，以消除原有卷积反向的原子加法引入的累加顺序变化。该配置的第 1、10 步也与 PyTorch 参考逐参数对照。各框架分别运行自己的续训及验收命令。最后用两套环境之一运行公共比较工具，绘图使用含 Matplotlib 的 `nafnet_jittor` 环境。
 
 ```bash
 # PyTorch
@@ -138,9 +138,9 @@ python pytorch/migration_tools/check_resume.py --continuous "$runs/phase5_torch_
   --resumed "$runs/phase5_torch_resume" --output "$p/torch_resume.json"
 
 # Jittor
-python -u jittor/train.py --config configs/phase5_resume.yml --sample-plan "$p/fixed_plan.json" \
+python -u jittor/train.py --config configs/resume_alignment.yml --sample-plan "$p/fixed_plan.json" \
   --snapshot-step 1 --snapshot-step 10 --run-id phase5_jittor_stable_fixed
-python -u jittor/train.py --config configs/phase5_resume.yml --run-id phase5_jittor_stable_resume \
+python -u jittor/train.py --config configs/resume_alignment.yml --run-id phase5_jittor_stable_resume \
   --resume "$runs/phase5_jittor_stable_fixed/checkpoints/training_step_000050.pkl"
 python jittor/check_resume.py --continuous "$runs/phase5_jittor_stable_fixed" \
   --resumed "$runs/phase5_jittor_stable_resume" --output "$p/jittor_resume_stable.json"
@@ -149,4 +149,54 @@ python tools/compare_alignment.py --reference "$p" --runs "$runs" --output "$p/f
   --jittor-resume-report "$p/jittor_resume_stable.json" \
   --jittor-resume-snapshots "$runs/phase5_jittor_stable_fixed"
 python tools/plot_results.py --artifacts "$p/final"
+```
+
+## Phase 6 单卡训练、验证与续训
+
+在 RTX 5060 Laptop GPU 上对完整 width32 做了 64、128、256 裁剪的 FP32 更新探测。每个配置独立运行 25 步，取后 20 步计算更新耗时。使用 `tools/monitor_resources.py` 每约 100 ms 记录整卡显存，包含桌面和其他进程的占用。最终配置为 256×256、batch=1、梯度累积 1，保留 256×256 的 Local 参考尺寸。 [探测原始记录](artifacts/alignment/phase6) · [探测汇总](artifacts/alignment/phase6/probe_summary.csv)
+
+两框架共享随机初值和 GoPro 样本计划。Smoke 为 20 步、6 张固定验证整图，在第 10 步保存并启动新进程续训。主实验为 1,000 步、20 张验证整图，分别在第 0、500、1,000 步验证，在第 500 步从完整 checkpoint 恢复。 [Smoke 配置](configs/single_gpu_smoke_validation.yml) · [主训练配置](configs/single_gpu_gopro_validation.yml)
+
+以下命令从仓库根目录执行。先准备共享计划，然后在 Jittor 和 PyTorch 已有环境中顺序运行各自的两个进程。CUDA 环境设置同前文。在复验时使用新的运行 ID 和输出目录。将变量改为 `case=smoke`、`mid=10`、`total=20`、`images=6` 可复验 Smoke。
+
+```bash
+case=gopro
+mid=500
+total=1000
+images=20
+p=artifacts/alignment/phase6/repro
+mkdir -p "$p"
+config="configs/single_gpu_${case}_validation.yml"
+python tools/prepare_sample_plan.py --config "$config" --output "$p/${case}_plan.json"
+printf -v ckpt '%06d' "$mid"
+
+# Jittor
+run="phase6_jittor_${case}_repro"
+python tools/monitor_resources.py --output "$p/$run" -- python -u jittor/train.py \
+  --config "$config" --sample-plan "$p/${case}_plan.json" --max-steps "$mid" --run-id "$run"
+python tools/monitor_resources.py --output "$p/${run}_resume" -- python -u jittor/train.py \
+  --config "$config" --resume "artifacts/runs/$run/checkpoints/training_step_$ckpt.pkl" \
+  --run-id "${run}_resume"
+
+# PyTorch
+run="phase6_torch_${case}_repro"
+torch_train=(python -u pytorch/migration_tools/train_reference.py
+  --train-input datasets/GoPro/train/blur_crops.lmdb --train-target datasets/GoPro/train/sharp_crops.lmdb
+  --initial-weights artifacts/baseline/initial_weights.npz --sample-plan "$p/${case}_plan.json"
+  --steps "$total" --schedule-steps "$total" --snapshot-step 0 --checkpoint-every "$mid"
+  --validation-root datasets/GoPro/test --manifest artifacts/baseline/dataset_manifest.json
+  --validation-every "$mid" --validation-images "$images" --validate-start)
+python tools/monitor_resources.py --output "$p/$run" -- "${torch_train[@]}" \
+  --max-steps "$mid" --output "artifacts/runs/$run"
+python tools/monitor_resources.py --output "$p/${run}_resume" -- "${torch_train[@]}" \
+  --resume "artifacts/runs/$run/training_step_$ckpt.pt" --output "artifacts/runs/${run}_resume"
+```
+
+最终模型分别使用两框架的评估入口读取权重文件。PyTorch 对照分数启用 `--common-metrics`，与 Jittor 使用相同的 NumPy/OpenCV 口径。两边都可以通过 `--save-image-id` 保存同一个图像 ID 的恢复结果。 [全量评估实际命令](artifacts/alignment/phase6/run_evaluation.sh)
+
+本机 1,000 步最终模型完成了 1,111 张 GoPro 整图评估。PyTorch 平均 PSNR/SSIM 为 25.7132 dB / 0.860994，Jittor 为 25.7152 dB / 0.860987。验收脚本核查训练步数、样本计划、checkpoint 路径、评估权重哈希和逐图分数。 [验收汇总](artifacts/alignment/phase6/final/summary.json)
+
+```bash
+python tools/check_single_gpu_training.py --evidence artifacts/alignment/phase6 \
+  --output artifacts/alignment/phase6/recheck --include-full-evaluation
 ```

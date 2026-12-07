@@ -38,6 +38,9 @@ def evaluate(args):
         raise ValueError(f"{args.manifest}: 预期 1111 对唯一的测试图")
     if args.limit is not None:
         ids = ids[:args.limit]
+    selected = set(ids if args.save_images else args.save_image_id)
+    if not selected <= set(ids):
+        raise ValueError(f"要求保存的图像不在范围内 {sorted(selected - set(ids))}")
     runtime = configure_cuda(args.cuda_arch)
     cv2.setNumThreads(1)
     model = restoration_model(args.weights)
@@ -48,9 +51,10 @@ def evaluate(args):
                weight_sha256=sha256(args.weights), dataset=str(args.dataset.resolve()),
                manifest_sha256=sha256(args.manifest), executable=sys.executable, cwd=str(Path.cwd()),
                batch_size=1, precision="FP32", images=len(ids), inference_mode="whole_image",
-               scope="gopro_full" if args.limit is None else "gopro_subset"))
+               scope="gopro_full" if args.limit is None else "gopro_subset",
+               scoring="shared_numpy_opencv", saved_image_ids=sorted(selected)))
     print(f"GoPro {len(ids)} 张整图，权重 {args.weights}", flush=True)
-    if args.save_images:
+    if selected:
         (args.output / "restored").mkdir()
     scores = []
     started = time.perf_counter()
@@ -60,7 +64,7 @@ def evaluate(args):
         writer.writeheader()
         for index, image_id in enumerate(ids, start=1):
             restored, image_psnr, image_ssim = score_pair(model, *dataset.read(image_id), image_id)
-            if args.save_images:
+            if image_id in selected:
                 path = args.output / "restored" / f"{image_id}.png"
                 if not cv2.imwrite(str(path), restored, [cv2.IMWRITE_PNG_COMPRESSION, 1]):
                     raise OSError(f"无法保存 {path}")
@@ -83,7 +87,9 @@ def main():
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, choices=range(1, 1111), metavar="1..1110")
-    parser.add_argument("--save-images", action="store_true", help="保存逐图 uint8 PNG，供独立指标复核")
+    images = parser.add_mutually_exclusive_group()
+    images.add_argument("--save-images", action="store_true", help="保存所有逐图 uint8 PNG，供独立指标复核")
+    images.add_argument("--save-image-id", action="append", default=[], help="保存指定 ID 的恢复 PNG")
     parser.add_argument("--cuda-arch", type=int, default=os.environ.get("NAFNET_JITTOR_CUDA_ARCH"))
     evaluate(parser.parse_args())
 

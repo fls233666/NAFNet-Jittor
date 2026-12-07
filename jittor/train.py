@@ -48,6 +48,8 @@ def load_config(args):
         raise ValueError("patch、batch、累积次数和训练步数须为正数")
     if train["t_max"] < train["total_steps"] or not 0 <= train["eta_min"] <= train["learning_rate"]:
         raise ValueError("余弦配置要求 T_max >= total_steps 且 0 <= eta_min <= learning_rate")
+    if logs.get("validate_start") and (not data["validation_images"] or not logs["validation_every"]):
+        raise ValueError("validate_start 需要验证图像和验证间隔")
     if min(logs["validation_every"], logs["checkpoint_every"], data["validation_images"]) < 0:
         raise ValueError("日志间隔和验证图像数须非负")
     for section, keys in [(data, ("root", "manifest")), (train, ("initial_weights", "pretrained_weights")),
@@ -88,6 +90,8 @@ def write_metadata(run, args, config, runtime, start, validation_ids):
                          capture_output=True, text=True, check=False)
     metadata = dict(runtime, framework="jittor", precision="fp32", cwd=str(Path.cwd()),
                     executable=sys.executable, git_commit=commit.stdout.strip() or None,
+                    target_step=config["train"]["total_steps"],
+                    end_step=args.max_steps if args.max_steps is not None else config["train"]["total_steps"],
                     gpu=gpu.stdout.strip() or None, start_step=start, validation_ids=validation_ids,
                     validation_metric="NumPy/OpenCV uint8 RGB 3D SSIM and PSNR",
                     resume=str(args.resume.resolve()) if args.resume else None)
@@ -191,6 +195,18 @@ def train_steps(run, run_id, config, model, optimizer, criterion, schedule,
             metrics.flush()
             val_metrics.flush()
             log.info("[START] run=%s segment=%s steps=%s..%s", run_id, run, start + 1, end)
+            def record_validation(step):
+                val_started = time.perf_counter()
+                psnr, ssim = validation(model, Path(data["root"]), validation_ids)
+                val_writer.writerow(dict(run_id=run_id, framework="jittor", step=step, split="test",
+                                         subset_id=f"first_{len(validation_ids)}", images=len(validation_ids),
+                                         psnr_db=psnr, ssim=ssim, eval_time_s=time.perf_counter() - val_started,
+                                         status="SUCCESS"))
+                val_metrics.flush()
+                log.info("[VAL] step=%s images=%s PSNR=%.6f SSIM=%.8f", step, len(validation_ids), psnr, ssim)
+
+            if start == 0 and logs.get("validate_start"):
+                record_validation(0)
             samples_per_step = data["batch_size"] * train["accumulation_steps"]
             for step in range(start + 1, end + 1):
                 update = plan["updates"][cursor]
@@ -216,20 +232,15 @@ def train_steps(run, run_id, config, model, optimizer, criterion, schedule,
                          step, row["loss"], row["lr"], row["grad_norm_before"], row["grad_norm_after"], row["step_time_s"])
 
                 if validation_ids and logs["validation_every"] and step % logs["validation_every"] == 0:
-                    val_started = time.perf_counter()
-                    psnr, ssim = validation(model, Path(data["root"]), validation_ids)
-                    val_writer.writerow(dict(run_id=run_id, framework="jittor", step=step, split="test",
-                                             subset_id=f"first_{len(validation_ids)}", images=len(validation_ids),
-                                             psnr_db=psnr, ssim=ssim, eval_time_s=time.perf_counter() - val_started,
-                                             status="SUCCESS"))
-                    val_metrics.flush()
-                    log.info("[VAL] step=%s images=%s PSNR=%.6f SSIM=%.8f", step, len(validation_ids), psnr, ssim)
+                    record_validation(step)
 
                 if step == end or (logs["checkpoint_every"] and step % logs["checkpoint_every"] == 0):
                     checkpoint = save_training_checkpoint(
                         run / "checkpoints", model, optimizer, schedule, step, cursor, config)
                     log.info("[SAVE] %s", checkpoint)
-            log.info("[END] status=SUCCESS step=%s wall_time_s=%.3f", end, time.perf_counter() - started)
+            reason = "configured_steps" if end == train["total_steps"] else "segment_stop"
+            log.info("[END] status=SUCCESS reason=%s step=%s wall_time_s=%.3f",
+                     reason, end, time.perf_counter() - started)
     except BaseException:
         log.exception("[END] status=FAIL")
         raise

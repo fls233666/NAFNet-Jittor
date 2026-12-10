@@ -2,6 +2,121 @@
 
 Jittor 版 NAFNet 图像去模糊网络，包含 GoPro-width32 的 NAFNetLocal、精确局部平均池化及算子对齐测试。模型接收 RGB FP32 `(N, 3, H, W)` 张量并返回同尺寸的原始浮点预测。上游实现和许可证见 [NAFNet 官方仓库](https://github.com/megvii-research/NAFNet/tree/2b4af71ebe098a92a75910c233a3965a3e93ede4) 和 [LICENSE](LICENSE)。
 
+## 实验结果
+
+截至 2026-12-10，环境、精度对齐、单卡训练、Benchmark 和最终交付均通过验收。实验使用 WSL2 Ubuntu 24.04.5 LTS、RTX 5060 Laptop GPU（8,151 MiB）、PyTorch 2.7.1+cu128 和 Jittor 1.3.11.0。GoPro 数据包含 2,103 对训练原图、16,824 对 512×512 训练子图和 1,111 对测试整图。 [环境记录](artifacts/environment/environment.json) · [GoPro 数据清单](artifacts/baseline/dataset_manifest.json) · [迁移报告](reports/migration_report.md)
+
+### GoPro 整图评估
+
+以下分数均为 1,111 张 720×1280 整图的逐图均值。官方权重两行使用同一份 BasicSR 评分代码，从零训练两行使用双方共用的 NumPy/OpenCV 评分代码。
+
+| 权重与框架 | 平均 PSNR（dB） | 平均 SSIM |
+| --- | ---: | ---: |
+| 官方公开参考 | 32.8705 | 0.9606 |
+| 官方权重 · PyTorch 本机 | 32.87047732 | 0.9605815718 |
+| 官方权重 · Jittor 本机 | 32.87047724 | 0.9605815745 |
+| 从零训练 1,000 步 · PyTorch | 25.713198 | 0.86099425 |
+| 从零训练 1,000 步 · Jittor | 25.715250 | 0.86098655 |
+
+官方权重的 PSNR 均值绝对差为 8.23e−8 dB，逐图最大差为 1.72e−5 dB，SSIM 逐图最大差为 1.79e−7。从零训练模型的 PSNR 均值绝对差为 0.002052 dB，逐图差 P95 为 0.01601 dB，最大差为 0.07308 dB。 [官方公开参考](https://github.com/megvii-research/NAFNet/tree/2b4af71ebe098a92a75910c233a3965a3e93ede4#image-deblurring) · [官方权重逐图复核](artifacts/alignment/phase3/final/gopro_alignment/image_metrics_summary.json) · [从零训练逐图结果](artifacts/alignment/phase6/final/image_metrics_comparison.csv)
+
+### 权重、前向与短程训练对齐
+
+| 验收项目 | 实测结果 |
+| --- | --- |
+| 权重转换 | 官方权重及种子 42 随机初值各 664 个 FP32 张量、17,111,907 个参数。转换回读字节一致。 |
+| 基础算子 | 108 项通过，覆盖卷积、归一化、局部平均池化等算子及反向。 |
+| 固定顺序前向 | 8 个原始输出和 240 个中间张量的 MAE 与 MaxAbs 均为 0。 |
+| 训练组件 | 共享样本计划与 NPZ 的首步输入和 GT 逐元素一致，真实 GoPro 前两步 Loss 最大绝对差 1.91e−6。 |
+| 梯度与 AdamW | 非零残差 NAFBlock 和完整 width32 共 16,200 项张量比较通过。完整网络第 1、10 步的 Loss、参数增量最大绝对差分别为 7.63e−6 和 1.19e−7。 |
+| 固定裁剪 100 步 | Loss 平均绝对差 0.030185，最大差 0.364662。 |
+| 共享 GoPro 计划 1,000 步（128×128） | 末 100 步 Loss 平均绝对差 0.023715，20 张固定验证图的平均 PSNR 差 0.008789 dB。 |
+| 第 50 步恢复至第 100 步 | PyTorch 逐元素一致。Jittor 使用无重叠切片与矩阵乘法后，一阶动量最大差为 6.02e−8，通过原阈值 1e−7。 |
+
+常规前向的合成压力样本超差、低对比样例的 SSIM 校准差异和 Jittor 常规卷积续训的初测超差均有原始记录。 [权重转换](artifacts/alignment/phase3/weight_alignment.log) · [算子 CSV](artifacts/alignment/phase2/operator_alignment.csv) · [前向初测](artifacts/alignment/phase3/forward_alignment.log) · [指标校准](artifacts/alignment/phase3/metric_calibration.json) · [训练组件](artifacts/alignment/phase4/audit_20261203/artifact_check.json) · [短程对齐](artifacts/alignment/phase5/final/summary.json)
+
+### 单卡从零训练与断点续训
+
+PyTorch 和 Jittor 分别使用 256×256 裁剪、batch=1、FP32 训练。Smoke 共 20 步，从第 10 步 checkpoint 恢复。正式实验各完成 1,000 次更新，累计各 1,000 个样本，从第 500 步 checkpoint 在独立进程续训。验证表按固定子集与更新步列出。
+
+| 实验 / 验证样本数 | 更新步 | PyTorch PSNR（dB） | Jittor PSNR（dB） | PyTorch SSIM | Jittor SSIM |
+| --- | --- | --- | --- | --- | --- |
+| Smoke / 6 张 | 0 | 11.5037 | 11.5037 | 0.16337080 | 0.16337078 |
+| Smoke / 6 张 | 10 | 24.1013 | 24.1013 | 0.66526992 | 0.66526995 |
+| Smoke / 6 张 | 20 | 25.1772 | 25.1772 | 0.79996069 | 0.79996072 |
+| 正式 / 20 张 | 0 | 11.7409 | 11.7409 | 0.15852359 | 0.15852360 |
+| 正式 / 20 张 | 500 | 26.4313 | 26.4385 | 0.85935142 | 0.85907294 |
+| 正式 / 20 张 | 1000 | 26.5045 | 26.5074 | 0.86087398 | 0.86077356 |
+
+正式实验最后一步 Loss 分别为 −35.35966 和 −35.36755，末 100 步的 Loss 平均绝对差为 0.009521。两段合计墙钟分别为 276.68 s 和 493.99 s，含启动、验证、保存与续训。 [逐步训练记录](artifacts/alignment/phase6/final/train_comparison.csv) · [验证记录](artifacts/alignment/phase6/final/validation_comparison.csv) · [正式训练时间拆分](artifacts/benchmark/rtx5060_fp32_20261207/final/training_run_times.csv)
+
+### 单卡训练配置探测
+
+四个配置均用 5 步预热和 20 步测量。表中的显存为整卡采样峰值。
+
+| 裁剪 / batch | 平均秒/步（PyTorch / Jittor） | 吞吐（张/s） | 整卡峰值（MiB） |
+| --- | --- | --- | --- |
+| 64×64 / 1 | 0.1126 / 0.2506 | 8.88 / 3.99 | 3,160 / 3,054 |
+| 128×128 / 1 | 0.1078 / 0.2494 | 9.27 / 4.01 | 3,156 / 3,283 |
+| 256×256 / 1 | 0.1737 / 0.2984 | 5.76 / 3.35 | 3,875 / 4,131 |
+| 256×256 / 2 | 0.2627 / 0.4272 | 7.61 / 4.68 | 4,996 / 5,654 |
+
+[训练探测原始汇总](artifacts/alignment/phase6/probe_summary.csv)
+
+### FP32 Benchmark
+
+每组配置在同一张 GPU 上按框架独立重复 3 次。推理每个窗口测 100 次，训练测 50 次，每次运行均先预热 20 次。延迟 P50/P95 根据三次重复的逐次延迟合并计算，吞吐、整卡显存峰值和主进程 RSS 峰值取三次进程结果的中位数。每个比较单元格按 PyTorch / Jittor 顺序列出。
+
+| 模式 | 输入 / batch | P50（ms） | P95（ms） | 吞吐（张/s） | GPU 峰值（MiB） | CPU RSS 峰值（MiB） |
+| --- | --- | --- | --- | --- | --- | --- |
+| 推理 | 128×128 / 1 | 18.44 / 24.11 | 31.38 / 28.67 | 57.28 / 46.31 | 3,130 / 3,043 | 1,258 / 656 |
+| 推理 | 128×128 / 2 | 22.63 / 35.20 | 30.46 / 40.85 | 87.98 / 63.76 | 2,924 / 3,000 | 1,285 / 651 |
+| 推理 | 256×256 / 1 | 25.78 / 47.83 | 31.62 / 54.57 | 40.52 / 22.44 | 2,921 / 3,139 | 1,361 / 649 |
+| 推理 | 256×256 / 2 | 47.81 / 82.07 | 60.37 / 92.73 | 44.83 / 24.59 | 3,171 / 3,422 | 1,270 / 650 |
+| 推理 | 256×256 / 4 | 78.64 / 143.02 | 95.16 / 159.47 | 49.87 / 28.98 | 3,355 / 3,579 | 1,260 / 657 |
+| 推理 | 512×512 / 1 | 95.70 / 358.71 | 125.25 / 414.90 | 10.36 / 2.78 | 3,602 / 3,917 | 1,335 / 719 |
+| 推理 | 512×512 / 2 | 187.94 / 722.35 | 204.48 / 772.17 | 10.64 / 2.77 | 3,831 / 4,556 | 1,334 / 792 |
+| 整图推理 | 720×1280 / 1 | 340.03 / 1,212.92 | 390.58 / 1,341.17 | 2.95 / 0.86 | 4,913 / 6,700 | 1,337 / 902 |
+| 整图推理 | 1080×1920 / 1 | NOT_RUN | — | — | — | — |
+| 训练 | 128×128 / 1 | 79.20 / 156.55 | 96.92 / 189.91 | 12.61 / 6.29 | 3,346 / 3,349 | 1,575 / 689 |
+| 训练 | 128×128 / 2 | 93.58 / 184.69 | 108.83 / 217.31 | 21.98 / 10.70 | 3,600 / 3,860 | 1,652 / 670 |
+| 训练 | 256×256 / 1 | 131.53 / 218.02 | 154.92 / 266.53 | 7.44 / 4.46 | 4,044 / 4,277 | 1,577 / 691 |
+| 训练 | 256×256 / 2 | 198.19 / 316.42 | 223.87 / 352.02 | 10.46 / 6.36 | 5,307 / 6,027 | 1,580 / 672 |
+
+正式矩阵的 72 次运行均成功，PyTorch 在 12 组已测配置的 P50 均较低。整卡显存含 Windows/WSL 图形进程等同卡占用，采样间隔约 100 ms。CPU RSS 只计主进程。 [逐配置 CSV](artifacts/benchmark/rtx5060_fp32_20261207/final/benchmark_comparison.csv) · [逐进程 CSV](artifacts/benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv) · [运行状态](artifacts/benchmark/rtx5060_fp32_20261207/run_status.csv)
+
+| 模型与存储 | PyTorch | Jittor |
+| --- | --- | --- |
+| 参数数量 | 17,111,907 | 17,111,907 |
+| FP32 参数理论字节数 | 68,447,628 | 68,447,628 |
+| 权重 checkpoint 字节数 | 68,681,359 | 68,491,581 |
+| 训练 checkpoint 字节数 | 206,159,413 | 205,479,114 |
+
+[实际模型文件及哈希](artifacts/benchmark/rtx5060_fp32_20261207/final/model_storage.csv)
+
+| 其他测试 | 状态与结果 |
+| --- | --- |
+| 256×256 训练批量容量 | 双方均完整验证到 batch=6。batch=7 和 8 分别超过 180 s 和 600 s 上限，硬显存上限未知。 |
+| 可选 1080p 整图 | `NOT_RUN` |
+| 推荐 10,000 步训练 | `NOT_RUN`，仅优化更新的估算耗时为 PyTorch 0.48 h、Jittor 0.83 h。 |
+| 20,000–50,000 步扩展训练及官方 200,000 步规模 | `NOT_RUN` |
+| 受控冷缓存、纯 JIT 时间及专属缓存大小 | `N/A`，已有进程准备和首次执行时间，缓存标记为 warm/unknown。 |
+
+[容量补测](artifacts/benchmark/rtx5060_fp32_20261207/capacity_followup.json) · [训练预算与状态](artifacts/alignment/phase6/final/summary.json)
+
+### 图表与验收
+
+| 内容 | 实测图表 |
+| --- | --- |
+| 训练及验证 | [训练 Loss](artifacts/figures/train_loss.png) · [验证 PSNR](artifacts/figures/val_psnr.png) · [验证 SSIM](artifacts/figures/val_ssim.png) · [学习率](artifacts/figures/learning_rate.png) |
+| 数值对齐 | [短程 Loss](artifacts/figures/loss_alignment.png) · [Loss 差值](artifacts/figures/loss_difference.png) · [逐层误差](artifacts/figures/layer_error.png) · [梯度误差](artifacts/figures/gradient_error.png) |
+| 时间与吞吐 | [推理延迟](artifacts/figures/inference_time.png) · [训练延迟](artifacts/figures/training_time.png) · [吞吐](artifacts/figures/throughput.png) · [进程准备与首次执行](artifacts/figures/cold_start.png) |
+| 资源与存储 | [推理显存](artifacts/figures/inference_gpu_memory.png) · [训练显存](artifacts/figures/training_gpu_memory.png) · [CPU RSS](artifacts/figures/cpu_memory.png) · [模型存储](artifacts/figures/model_storage.png) |
+| 恢复样例 | [模糊输入、GT、两框架恢复图及像素差](artifacts/figures/restoration_comparison.png) |
+
+最终验收为 `PASS`，19 项 CUDA 回归测试通过。机器验收复算了两套权重、两组全量整图比较、两框架合计 2,040 步 Smoke 及正式训练记录、72 次 Benchmark 和 17 张图的来源哈希。 [阶段记录](TASKS.md) · [验收 JSON](artifacts/verification/migration_audit.json) · [回归日志](artifacts/verification/unittest.log) · [图表来源与 SHA256](artifacts/figures/figure_manifest.json)
+
+
 ## 使用
 
 在已配置 Jittor 的环境中进入 `jittor/`，可先用默认的 CPU 配置验证模型接口。
@@ -200,3 +315,43 @@ python tools/monitor_resources.py --output "$p/${run}_resume" -- "${torch_train[
 python tools/check_single_gpu_training.py --evidence artifacts/alignment/phase6 \
   --output artifacts/alignment/phase6/recheck --include-full-evaluation
 ```
+
+## GPU Benchmark
+
+`configs/benchmark.yml` 定义 width32 NAFNetLocal 的 FP32 测试矩阵。推理加载已核验的官方权重，训练加载已核验的随机初值。两框架使用相同的固定输入、批量、精确 Local 池化与原始图像尺寸。训练步包括前向、PSNRLoss、反向、全局 L2 裁剪和 AdamW。梯度裁剪在设备上计算，数据读取、传输、指标计算和 checkpoint 写入均在计时窗口之外。学习率固定为 0.001。
+
+每个配置运行三个独立进程。每次先记录进程准备时间和首次模型执行，再执行 20 次预热。推理测 100 次、训练测 50 次，逐次同步延迟和连续提交吞吐使用相同的次数分别测量。Jittor 在每次调用中提交惰性结果，吞吐窗口仅在首尾显式同步设备。工作区已有缓存保留，结果的缓存口径为 `warm_or_unknown`。整卡显存用 `nvidia-smi` 每约 100 ms 采样，包含桌面及其他进程占用。WSL 的 `/proc` 同间隔采样主进程 RSS。
+
+在 WSL 的仓库根目录执行，沿用本机已有 CUDA 路径和前文的 Jittor 设置。换一个输出目录可保留原始实验记录。
+
+```bash
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 NVIDIA_TF32_OVERRIDE=0
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2
+torch_python="$HOME/miniconda3/envs/nafnet/bin/python"
+jt_python="$HOME/miniconda3/envs/nafnet_jittor/bin/python"
+output=artifacts/benchmark/rtx5060_fp32_repro
+
+"$torch_python" -u tools/run_benchmark.py --config configs/benchmark.yml \
+  --pytorch "$torch_python" --jittor "$jt_python" --output "$output"
+
+python3 tools/summarize_benchmark.py --input "$output" --output "$output/summary" \
+  --training-runs artifacts/runs/phase6_torch_gopro{,_resume} artifacts/runs/phase6_jittor_gopro{,_resume}
+```
+
+`benchmark_summary.csv` 逐进程记录统计值和采样口径，`benchmark_comparison.csv` 比较同一配置的三次重复，`model_storage.csv` 记录参数量、FP32 理论大小及真实 checkpoint 字节数。相同的 256×256 训练配置另有批量容量探测。可选 1080p 整图可在运行时添加 `--include-optional`。
+
+本机 12 组配置的 72 次正式运行已完成。256×256 训练的最大完整验证批量为 6，批量 7 和 8 的容量测试超时。 [逐配置结果](artifacts/benchmark/rtx5060_fp32_20261207/final/benchmark_comparison.csv) · [原始运行目录](artifacts/benchmark/rtx5060_fp32_20261207) · [容量补测](artifacts/benchmark/rtx5060_fp32_20261207/capacity_followup.json)
+
+## 迁移报告与交付验收
+
+[迁移报告](reports/migration_report.md) 汇总官方权重的精度对齐、从零训练、续训以及同卡性能测试。[图表来源清单](artifacts/figures/figure_manifest.json) 记录 17 张图和输入文件的 SHA256。[验收记录](artifacts/verification/migration_audit.json) 保存完整复核状态。
+
+在仓库根目录使用含 NumPy、PyYAML、Pillow 和 Matplotlib 的现有环境运行。可为重绘产物指定新目录。
+
+```bash
+conda activate nafnet_jittor
+python tools/plot_results.py --artifacts artifacts --output artifacts/figures_repro
+python tools/check_artifacts.py --artifacts artifacts --figures artifacts/figures_repro
+```
+
+需要核查已交付图表时，运行 `python tools/check_artifacts.py --artifacts artifacts`。

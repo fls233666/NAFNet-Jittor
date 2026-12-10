@@ -1,0 +1,58 @@
+seed: 42
+precision: fp32
+repeats: 3
+warmup: 20
+inference_steps: 100
+training_steps: 50
+sample_interval_ms: 100
+timeout_s: 600
+
+weights:
+  inference:
+    pytorch: ../artifacts/baseline/pretrained_weights.npz
+    jittor: ../artifacts/alignment/phase3/pretrained_weights.pkl
+    manifest: ../artifacts/alignment/phase3/pretrained_weights.manifest.json
+  training:
+    pytorch: ../artifacts/baseline/initial_weights.npz
+    jittor: ../artifacts/alignment/phase3/initial_weights.pkl
+    manifest: ../artifacts/alignment/phase3/initial_weights.manifest.json
+
+# 阶段 6 的 1,000 步同规模模型，分别读实际文件字节数。
+storage:
+  pytorch:
+    weights: ../artifacts/runs/phase6_torch_gopro_resume/weights_step_001000.pth
+    training_state: ../artifacts/runs/phase6_torch_gopro_resume/training_step_001000.pt
+  jittor:
+    weights: ../artifacts/runs/phase6_jittor_gopro_resume/checkpoints/weights_step_001000.pkl
+    training_state: ../artifacts/runs/phase6_jittor_gopro_resume/checkpoints/training_step_001000.pkl
+
+training:
+  lr: 0.001
+  betas: [0.9, 0.9]
+  eps: 1.0e-8
+  weight_decay: 0.001
+  grad_clip_norm: 0.01
+
+# 每行是高度、宽度、batch。优先配置排在前面。
+inference_cases:
+  - [128, 128, 1]
+  - [256, 256, 1]
+  - [512, 512, 1]
+  - [720, 1280, 1]
+  - [128, 128, 2]
+  - [256, 256, 2]
+  - [256, 256, 4]
+  - [512, 512, 2]
+training_cases:
+  - [256, 256, 1]
+  - [128, 128, 1]
+  - [128, 128, 2]
+  - [256, 256, 2]
+optional_inference_cases:
+  - [1080, 1920, 1]
+
+capacity_probe:
+  # 测量 256×256 的训练 batch，成功上限 16 以内逐步扩张后再二分。
+  max_batch: 16
+  warmup: 3
+  steps: 10

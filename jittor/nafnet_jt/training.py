@@ -82,20 +82,25 @@ class AdamW(jt.optim.AdamW):
         self.n_step += 1
 
 
+def active_gradients(optimizer):
+    """取得当前更新中参与训练的梯度。"""
+    group = optimizer.param_groups[0]
+    return [grad for param, grad in zip(group["params"], group.get("grads", ()))
+            if not param.is_stop_grad()]
+
+
+def gradient_l2_norm(gradients):
+    """与 PyTorch 一样先求各参数的 L2 范数，再合并为设备标量。"""
+    norms = jt.concat([jt.norm(grad.flatten(), 2, eps=0.0) for grad in gradients])
+    return jt.norm(norms, 2, eps=0.0)
+
+
 def clip_gradients(optimizer, max_norm):
     """以 FP32 计算全局 L2 范数，返回裁剪前后的实际测量值。"""
-    group = optimizer.param_groups[0]
-    gradients = [grad for p, grad in zip(group["params"], group.get("grads", ()))
-                 if not p.is_stop_grad()]
+    gradients = active_gradients(optimizer)
     if not gradients:
         return 0.0, 0.0
-
-    def global_norm():
-        # 和 PyTorch 一样先算每个参数的范数，再合并。避免在大拼接向量上重算两次裁剪前范数。
-        norms = jt.concat([jt.norm(grad.flatten(), 2, eps=0.0) for grad in gradients])
-        return float(jt.norm(norms, 2, eps=0.0).item())
-
-    before = global_norm()
+    before = float(gradient_l2_norm(gradients).item())
     if not math.isfinite(before):
         raise ValueError(f"梯度 L2 范数非有限 {before}")
     if max_norm is None or before + 1e-6 <= max_norm:
@@ -103,7 +108,7 @@ def clip_gradients(optimizer, max_norm):
     coefficient = max_norm / (before + 1e-6)
     for grad in gradients:
         grad.update(grad * coefficient)
-    return before, global_norm()
+    return before, float(gradient_l2_norm(gradients).item())
 
 
 def microbatch_seed(seed, update, micro_step):

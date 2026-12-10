@@ -1,0 +1,66 @@
+{
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "status": "PASS"
+  },
+  "inference": {
+    "weights": 2,
+    "operator_rows": 108,
+    "forward_rows": 248,
+    "pretrained_images": 1111
+  },
+  "training": {
+    "formal_updates": 2040,
+    "full_images_per_framework": 1111,
+    "reduced_training": "NOT_RUN"
+  },
+  "benchmark": {
+    "matrix": {
+      "SUCCESS": 72,
+      "OOM": 0,
+      "FAIL": 0,
+      "NOT_RUN": 6
+    },
+    "capacity": {
+      "pytorch": {
+        "largest_completed_batch": 6,
+        "first_incomplete_batch": 7,
+        "per_attempt_timeout_s": 180,
+        "tests": {
+          "6": {
+            "status": "SUCCESS",
+            "exit_code": 0,
+            "path": "capacity_followup/pytorch/training_256x256_b6"
+          },
+          "7": {
+            "status": "TIMEOUT",
+            "exit_code": 124,
+            "path": "capacity_followup/pytorch/training_256x256_b7"
+          }
+        }
+      },
+      "jittor": {
+        "largest_completed_batch": 6,
+        "first_incomplete_batch": 7,
+        "per_attempt_timeout_s": 180,
+        "tests": {
+          "6": {
+            "status": "SUCCESS",
+            "exit_code": 0,
+            "path": "capacity_followup/jittor/training_256x256_b6"
+          },
+          "7": {
+            "status": "TIMEOUT",
+            "exit_code": 124,
+            "path": "capacity_followup/jittor/training_256x256_b7"
+          }
+        }
+      }
+    }
+  },
+  "figures": {
+    "count": 17,
+    "missing": []
+  },
+  "status": "PASS"
+}

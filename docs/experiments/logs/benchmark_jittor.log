@@ -1,0 +1,769 @@
+
+[SUCCESS] matrix/inference_128x128_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 20:57:09.965948 12 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:57:09.967230 12 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:57:09.967250 12 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:57:09.969145 12 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:09.987190 12 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:57:10.078995 12 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:57:10.273066 12 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:57:10.323429 12 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:57:10.323447 12 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:10.461135 12 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:57:10.463729 12 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:57:10.763753 12 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 128, 128), startup=1.058s
+[FIRST] 0.310026s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 46.310 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b1/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 20:57:16.684020 12 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:57:16.685279 12 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:57:16.685298 12 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:57:16.686679 12 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:16.703436 12 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:57:16.786304 12 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:57:16.989791 12 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:57:17.040220 12 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:57:17.040234 12 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:17.173918 12 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:57:17.176660 12 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:57:17.339639 12 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 128, 128), startup=0.955s
+[FIRST] 0.311674s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 49.469 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b1/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 20:57:39.084760 88 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:57:39.086318 88 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:57:39.086341 88 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:57:39.087888 88 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:39.106682 88 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:57:39.216573 88 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:57:39.433308 88 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:57:39.486516 88 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:57:39.486541 88 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:39.625561 88 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:57:39.628189 88 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:57:39.782748 88 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 128, 128), startup=0.971s
+[FIRST] 0.319005s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 43.589 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 20:57:56.619943 28 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:57:56.621323 28 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:57:56.621346 28 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:57:56.622860 28 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:56.644043 28 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:57:56.732739 28 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:57:56.920851 28 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:57:56.967748 28 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:57:56.967767 28 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:57:57.077444 28 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:57:57.079975 28 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:57:57.232332 28 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 256, 256), startup=0.871s
+[FIRST] 0.304608s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 22.714 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b1/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 20:58:08.380974 16 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:58:08.382477 16 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:58:08.382508 16 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:58:08.384077 16 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:58:08.406676 16 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:58:08.504761 16 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:58:08.692473 16 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:58:08.741228 16 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:58:08.741253 16 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:58:08.869663 16 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:58:08.872792 16 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:58:09.036586 16 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 256, 256), startup=0.948s
+[FIRST] 0.296966s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 22.397 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b1/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 20:58:39.641506 88 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:58:39.642965 88 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:58:39.643003 88 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:58:39.644519 88 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:58:39.665566 88 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:58:39.765795 88 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:58:39.973199 88 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:58:40.025328 88 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:58:40.025353 88 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:58:40.168670 88 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:58:40.171289 88 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:58:40.342728 88 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 256, 256), startup=0.993s
+[FIRST] 0.300661s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 22.438 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 20:59:16.836698 80 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 20:59:16.838083 80 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 20:59:16.838109 80 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 20:59:16.839353 80 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:59:16.853792 80 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 20:59:16.944071 80 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 20:59:17.140123 80 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 20:59:17.189798 80 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 20:59:17.189820 80 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 20:59:17.325588 80 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 20:59:17.328155 80 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 20:59:17.488174 80 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 512, 512), startup=0.959s
+[FIRST] 0.697599s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.855 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b1/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:00:39.527795 60 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:00:39.529047 60 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:00:39.529115 60 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:00:39.530840 60 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:00:39.546137 60 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:00:39.629767 60 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:00:39.818448 60 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:00:39.866636 60 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:00:39.866661 60 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:00:39.988161 60 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:00:39.990760 60 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:00:40.139859 60 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 512, 512), startup=0.872s
+[FIRST] 0.582104s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.709 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b1/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:03:00.913761 88 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:03:00.915507 88 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:03:00.915549 88 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:03:00.917515 88 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:03:00.942822 88 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:03:01.086510 88 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:03:01.304356 88 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:03:01.362626 88 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:03:01.362655 88 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:03:01.543382 88 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:03:01.546552 88 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:03:01.780877 88 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 512, 512), startup=1.241s
+[FIRST] 0.750050s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.779 images/s
+
+
+[SUCCESS] matrix/inference_720x1280_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:05:55.117593 88 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:05:55.118804 88 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:05:55.118826 88 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:05:55.120351 88 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:05:55.133805 88 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:05:55.220887 88 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:05:55.422087 88 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:05:55.472136 88 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:05:55.472153 88 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:05:55.599549 88 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:05:55.602374 88 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:05:55.771567 88 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 720, 1280), startup=0.924s
+[FIRST] 1.643883s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 0.833 images/s
+
+
+[SUCCESS] matrix/inference_720x1280_b1/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:10:38.903770 68 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:10:38.904970 68 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:10:38.904997 68 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:10:38.906279 68 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:10:38.922297 68 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:10:39.022405 68 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:10:39.220890 68 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:10:39.279426 68 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:10:39.279456 68 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:10:39.441786 68 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:10:39.445166 68 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:10:39.641331 68 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 720, 1280), startup=1.029s
+[FIRST] 1.533339s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 0.856 images/s
+
+
+[SUCCESS] matrix/inference_720x1280_b1/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:17:58.456485 80 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:17:58.457619 80 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:17:58.457646 80 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:17:58.459285 80 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:17:58.473651 80 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:17:58.560066 80 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:17:58.755084 80 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:17:58.809657 80 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:17:58.809676 80 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:17:58.963670 80 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:17:58.966588 80 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:17:59.149378 80 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (1, 3, 720, 1280), startup=0.981s
+[FIRST] 1.621664s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 0.866 images/s
+
+
+[SUCCESS] matrix/training_256x256_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:22:48.110421 76 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:22:48.111603 76 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:22:48.111623 76 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:22:48.112824 76 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:22:48.126996 76 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:22:48.207450 76 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:22:48.397519 76 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:22:48.444293 76 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:22:48.444314 76 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:22:48.573848 76 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:22:48.576977 76 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:22:48.868091 76 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 256, 256), startup=1.093s
+[FIRST] 0.778470s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 4.433 images/s
+
+
+[SUCCESS] matrix/training_256x256_b1/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:23:16.640512 44 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:23:16.642125 44 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:23:16.642160 44 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:23:16.643793 44 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:23:16.662627 44 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:23:16.777724 44 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:23:17.097283 44 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:23:17.163879 44 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:23:17.163909 44 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:23:17.366143 44 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:23:17.370303 44 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:23:17.610914 44 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 256, 256), startup=1.370s
+[FIRST] 0.794784s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 4.970 images/s
+
+
+[SUCCESS] matrix/training_256x256_b1/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:24:29.934467 80 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:24:29.936193 80 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:24:29.936236 80 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:24:29.939151 80 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:24:29.959365 80 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:24:30.072713 80 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:24:30.354643 80 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:24:30.422442 80 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:24:30.422480 80 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:24:30.601630 80 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:24:30.605508 80 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:24:30.843436 80 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 256, 256), startup=1.297s
+[FIRST] 0.852532s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 4.455 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b2/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:25:08.862770 20 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:25:08.864246 20 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:25:08.864273 20 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:25:08.866231 20 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:25:08.885767 20 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:25:08.987262 20 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:25:10.458752 20 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:25:10.512526 20 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:25:10.512546 20 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:25:10.657995 20 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:25:10.661099 20 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:25:10.842609 20 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 128, 128), startup=0.999s
+[FIRST] 0.321861s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 63.755 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b2/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:25:19.264023 04 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:25:19.265406 04 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:25:19.265434 04 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:25:19.266741 04 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:25:19.282991 04 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:25:19.378162 04 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:25:19.591293 04 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:25:19.650865 04 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:25:19.650894 04 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:25:19.791102 04 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:25:19.793930 04 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:25:19.945993 04 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 128, 128), startup=0.977s
+[FIRST] 0.290339s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 64.620 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b2/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:25:46.329173 48 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:25:46.331030 48 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:25:46.331064 48 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:25:46.332686 48 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:25:46.355573 48 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:25:46.458973 48 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:25:46.699627 48 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:25:46.757104 48 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:25:46.757130 48 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:25:46.899157 48 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:25:46.902278 48 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:25:47.062439 48 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 128, 128), startup=1.073s
+[FIRST] 0.323180s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 63.640 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b2/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:26:09.683590 40 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:26:09.685094 40 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:26:09.685115 40 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:26:09.686780 40 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:26:09.709697 40 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:26:09.803192 40 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:26:10.001408 40 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:26:10.054871 40 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:26:10.054893 40 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:26:10.193882 40 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:26:10.197298 40 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:26:10.376044 40 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 256, 256), startup=0.970s
+[FIRST] 0.338799s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 26.163 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b2/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:26:29.928320 48 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:26:29.929746 48 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:26:29.929783 48 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:26:29.932000 48 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:26:29.954120 48 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:26:30.061773 48 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:26:30.325604 48 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:26:30.397015 48 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:26:30.397049 48 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:26:30.570032 48 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:26:30.573421 48 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:26:30.727823 48 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 256, 256), startup=1.120s
+[FIRST] 0.344093s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 24.595 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b2/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:27:19.401496 08 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:27:19.403051 08 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:27:19.403085 08 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:27:19.404666 08 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:27:19.425598 08 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:27:19.534112 08 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:27:19.746568 08 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:27:19.804830 08 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:27:19.804861 08 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:27:19.958514 08 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:27:19.961406 08 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:27:20.129629 08 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 256, 256), startup=1.018s
+[FIRST] 0.362685s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 24.495 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b4/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:28:03.154968 04 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:28:03.156520 04 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:28:03.156548 04 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:28:03.158044 04 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:28:03.175005 04 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:28:03.270177 04 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:28:03.493752 04 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:28:03.577086 04 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:28:03.577111 04 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:28:03.743558 04 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:28:03.746488 04 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:28:03.904911 04 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (4, 3, 256, 256), startup=1.024s
+[FIRST] 0.423114s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 29.098 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b4/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:28:38.823105 72 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:28:38.824327 72 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:28:38.824356 72 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:28:38.825677 72 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:28:38.839024 72 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:28:38.922713 72 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:28:39.110744 72 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:28:39.164091 72 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:28:39.164116 72 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:28:39.294806 72 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:28:39.297536 72 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:28:39.451228 72 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (4, 3, 256, 256), startup=0.887s
+[FIRST] 0.395843s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 28.978 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b4/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:29:55.309797 56 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:29:55.310932 56 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:29:55.310957 56 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:29:55.312284 56 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:29:55.325661 56 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:29:55.403290 56 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:29:55.584007 56 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:29:55.633047 56 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:29:55.633069 56 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:29:55.806668 56 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:29:55.809349 56 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:29:55.992383 56 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (4, 3, 256, 256), startup=0.953s
+[FIRST] 0.396615s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 27.977 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b2/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:31:16.775821 84 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:31:16.777096 84 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:31:16.777115 84 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:31:16.778500 84 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:31:16.792016 84 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:31:16.874816 84 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:31:17.065716 84 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:31:17.114512 84 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:31:17.114530 84 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:31:17.249761 84 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:31:17.252530 84 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:31:17.411364 84 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 512, 512), startup=0.905s
+
+Compiling Operators(25/37) used: 4.56s eta: 2.19s 
+Compiling Operators(32/37) used: 6.56s eta: 1.03s 
+Compiling Operators(37/37) used: 8.56s eta:    0s 
+[FIRST] 8.587342s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.774 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b2/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:34:12.151570 48 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:34:12.153157 48 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:34:12.153188 48 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:34:12.154815 48 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:34:12.176778 48 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:34:12.279968 48 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:34:12.492899 48 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:34:12.556868 48 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:34:12.556910 48 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:34:12.724397 48 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:34:12.727219 48 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:34:12.898692 48 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 512, 512), startup=1.034s
+[FIRST] 1.010767s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.757 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b2/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:38:36.395196 64 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:38:36.396520 64 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:38:36.396546 64 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:38:36.397869 64 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:38:36.412076 64 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:38:36.498480 64 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:38:36.755772 64 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:38:36.824851 64 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:38:36.824879 64 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:38:38.023108 64 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:38:38.026522 64 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:38:38.245753 64 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor inference (2, 3, 512, 512), startup=1.137s
+[FIRST] 1.109001s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.807 images/s
+
+
+[SUCCESS] matrix/training_128x128_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:41:37.885093 52 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:41:37.886468 52 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:41:37.886488 52 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:41:37.888018 52 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:41:37.901464 52 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:41:37.985179 52 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:41:38.176173 52 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:41:38.228958 52 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:41:38.228974 52 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:41:38.380192 52 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:41:38.383633 52 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:41:38.559807 52 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 128, 128), startup=1.020s
+[FIRST] 0.669197s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 6.526 images/s
+
+
+[SUCCESS] matrix/training_128x128_b1/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:41:58.878274 04 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:41:58.879617 04 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:41:58.879645 04 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:41:58.880800 04 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:41:58.893863 04 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:41:58.976803 04 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:41:59.159586 04 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:41:59.211914 04 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:41:59.211941 04 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:41:59.338382 04 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:41:59.341195 04 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:42:00.682098 04 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 128, 128), startup=0.943s
+[FIRST] 0.671749s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 6.290 images/s
+
+
+[SUCCESS] matrix/training_128x128_b1/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:42:49.990793 04 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:42:49.992401 04 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:42:49.992436 04 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:42:49.994088 04 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:42:50.018106 04 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:42:50.133959 04 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:42:50.330310 04 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:42:50.381723 04 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:42:50.381749 04 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:42:50.520143 04 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:42:50.523388 04 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:42:50.692319 04 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 128, 128), startup=1.038s
+[FIRST] 0.674711s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 6.229 images/s
+
+
+[SUCCESS] matrix/training_128x128_b2/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:43:28.386826 24 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:43:28.388045 24 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:43:28.388077 24 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:43:28.389433 24 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:43:28.404935 24 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:43:28.491084 24 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:43:28.684041 24 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:43:28.732825 24 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:43:28.732850 24 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:43:28.868652 24 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:43:28.871667 24 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:43:29.026422 24 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 128, 128), startup=0.992s
+
+Compiling Operators(51/94) used: 3.31s eta: 2.79s 
+Compiling Operators(93/94) used: 5.31s eta: 0.0571s 
+Compiling Operators(94/94) used: 7.31s eta:    0s 
+[FIRST] 8.062883s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 10.671 images/s
+
+
+[SUCCESS] matrix/training_128x128_b2/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:44:02.029433 36 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:44:02.031069 36 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:44:02.031121 36 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:44:02.032762 36 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:44:02.055038 36 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:44:02.167831 36 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:44:02.398730 36 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:44:02.458752 36 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:44:02.458783 36 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:44:02.617093 36 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:44:02.620242 36 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:44:02.781184 36 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 128, 128), startup=1.115s
+[FIRST] 0.678588s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 10.697 images/s
+
+
+[SUCCESS] matrix/training_128x128_b2/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:44:59.467841 08 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:44:59.469127 08 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:44:59.469157 08 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:44:59.471152 08 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:44:59.486197 08 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:44:59.574851 08 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:44:59.821556 08 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:44:59.887167 08 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:44:59.887232 08 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:45:00.035563 08 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:45:00.038327 08 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:45:00.198665 08 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 128, 128), startup=1.114s
+[FIRST] 0.686001s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 10.698 images/s
+
+
+[SUCCESS] matrix/training_256x256_b2/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:45:54.027470 80 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:45:54.028796 80 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:45:54.028817 80 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:45:54.030270 80 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:45:54.047836 80 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:45:54.135445 80 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:45:54.339606 80 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:45:54.392733 80 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:45:54.392756 80 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:45:54.531452 80 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:45:54.534560 80 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:45:54.688676 80 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 256, 256), startup=1.017s
+[FIRST] 0.870812s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 6.371 images/s
+
+
+[SUCCESS] matrix/training_256x256_b2/jittor/repeat_2 exit=0
+[38;5;2m[i 1207 21:46:36.282910 72 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:46:36.284587 72 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:46:36.284629 72 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:46:36.286653 72 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:46:36.308980 72 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:46:36.420143 72 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:46:36.733823 72 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:46:36.803114 72 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:46:36.803153 72 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:46:36.968146 72 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:46:36.971411 72 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:46:37.143479 72 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 256, 256), startup=1.195s
+[FIRST] 0.865008s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 6.358 images/s
+
+
+[SUCCESS] matrix/training_256x256_b2/jittor/repeat_3 exit=0
+[38;5;2m[i 1207 21:48:16.968188 12 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:48:16.969441 12 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:48:16.969467 12 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:48:16.970780 12 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:48:16.986381 12 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:48:17.068672 12 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:48:17.251116 12 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:48:17.303140 12 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:48:17.303166 12 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:48:17.439926 12 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:48:17.442858 12 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:48:17.603057 12 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 256, 256), startup=0.953s
+[FIRST] 0.783287s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 6.216 images/s
+
+
+[SUCCESS] capacity/training_256x256_b1/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 21:59:56.752658 04 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 21:59:56.754292 04 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 21:59:56.754342 04 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 21:59:56.757514 04 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:59:56.779143 04 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 21:59:56.931719 04 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 21:59:57.199421 04 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 21:59:57.312078 04 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 21:59:57.312112 04 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 21:59:57.739174 04 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 21:59:57.748769 04 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 21:59:58.521885 04 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (1, 3, 256, 256), startup=2.639s
+[FIRST] 1.049876s
+[WARMUP] 3 iterations
+[DONE] 10 latency steps and 10 throughput steps; 4.668 images/s
+
+
+[SUCCESS] capacity/training_256x256_b2/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 22:00:07.175050 16 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 22:00:07.176504 16 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 22:00:07.176530 16 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 22:00:07.179189 16 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 22:00:07.200635 16 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 22:00:07.307105 16 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 22:00:07.544858 16 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 22:00:07.618255 16 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 22:00:07.618279 16 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 22:00:07.811057 16 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 22:00:07.814726 16 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 22:00:08.221758 16 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (2, 3, 256, 256), startup=1.484s
+[FIRST] 1.105257s
+[WARMUP] 3 iterations
+[DONE] 10 latency steps and 10 throughput steps; 6.286 images/s
+
+
+[SUCCESS] capacity/training_256x256_b4/jittor/repeat_1 exit=0
+[38;5;2m[i 1207 22:00:17.682963 16 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 22:00:17.684544 16 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 22:00:17.684567 16 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 22:00:17.686707 16 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 22:00:17.704540 16 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 22:00:17.813599 16 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 22:00:18.022482 16 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 22:00:18.086755 16 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 22:00:18.086779 16 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 22:00:18.269852 16 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 22:00:18.273523 16 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 22:00:18.587693 16 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (4, 3, 256, 256), startup=1.325s
+[FIRST] 1.163383s
+[WARMUP] 3 iterations
+[DONE] 10 latency steps and 10 throughput steps; 8.543 images/s
+
+
+[FAIL] capacity/training_256x256_b8/jittor/repeat_1 exit=124
+[38;5;2m[i 1207 22:00:31.999302 24 compiler.py:955] Jittor(1.3.11.0) src: /home/koishi/miniconda3/envs/nafnet_jittor/lib/python3.10/site-packages/jittor[m
+[38;5;2m[i 1207 22:00:32.001140 24 compiler.py:956] g++ at /usr/bin/g++(13.3.0)[m
+[38;5;2m[i 1207 22:00:32.001167 24 compiler.py:957] cache_path: /home/koishi/.cache/jittor/jt1.3.11/g++13.3.0/py3.10.22/Linux-6.18.58.x42/IntelRCoreTMUlx69/3a7a/nafnet_phase2_sm120[m
+[38;5;2m[i 1207 22:00:32.002857 24 compiler.py:900] Found nvcc(12.8.93) at /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 22:00:32.017611 24 __init__.py:412] Found addr2line(2.42) at /usr/bin/addr2line.[m
+[38;5;2m[i 1207 22:00:32.108720 24 compiler.py:1012] cuda key:cu12.8.93_sm_120[m
+[38;5;2m[i 1207 22:00:32.311715 24 __init__.py:227] Total mem: 7.60GB, using 2 procs for compiling.[m
+[38;5;2m[i 1207 22:00:32.376578 24 jit_compiler.cc:28] Load cc_path: /usr/bin/g++[m
+[38;5;2m[i 1207 22:00:32.376608 24 jit_compiler.cc:31] Load nvcc_path: /usr/local/cuda/bin/nvcc[m
+[38;5;2m[i 1207 22:00:32.561484 24 init.cc:63] Found cuda archs: [120,][m
+[38;5;3m[w 1207 22:00:32.564559 24 compiler.py:1403] CUDA arch(120)>90 will be backward-compatible[m
+[38;5;2m[i 1207 22:00:32.879057 24 cuda_flags.cc:55] CUDA enabled.[m
+[READY] jittor training (8, 3, 256, 256), startup=1.286s
+
+Compiling Operators(95/95) used: 2.31s eta:    0s 
+[FIRST] 46.372930s
+[WARMUP] 3 iterations
+

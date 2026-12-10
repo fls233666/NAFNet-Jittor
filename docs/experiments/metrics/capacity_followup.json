@@ -1,0 +1,36 @@
+{
+  "pytorch": {
+    "largest_completed_batch": 6,
+    "first_incomplete_batch": 7,
+    "per_attempt_timeout_s": 180,
+    "tests": {
+      "6": {
+        "status": "SUCCESS",
+        "exit_code": 0,
+        "path": "capacity_followup/pytorch/training_256x256_b6"
+      },
+      "7": {
+        "status": "TIMEOUT",
+        "exit_code": 124,
+        "path": "capacity_followup/pytorch/training_256x256_b7"
+      }
+    }
+  },
+  "jittor": {
+    "largest_completed_batch": 6,
+    "first_incomplete_batch": 7,
+    "per_attempt_timeout_s": 180,
+    "tests": {
+      "6": {
+        "status": "SUCCESS",
+        "exit_code": 0,
+        "path": "capacity_followup/jittor/training_256x256_b6"
+      },
+      "7": {
+        "status": "TIMEOUT",
+        "exit_code": 124,
+        "path": "capacity_followup/jittor/training_256x256_b7"
+      }
+    }
+  }
+}

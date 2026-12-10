@@ -1,0 +1,279 @@
+
+[SUCCESS] matrix/inference_128x128_b1/pytorch/repeat_1 exit=0
+[READY] pytorch inference (1, 3, 128, 128), startup=3.039s
+[FIRST] 0.633986s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 57.994 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b1/pytorch/repeat_2 exit=0
+[READY] pytorch inference (1, 3, 128, 128), startup=2.291s
+[FIRST] 0.692679s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 57.282 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b1/pytorch/repeat_3 exit=0
+[READY] pytorch inference (1, 3, 128, 128), startup=2.479s
+[FIRST] 0.601330s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 56.393 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b1/pytorch/repeat_1 exit=0
+[READY] pytorch inference (1, 3, 256, 256), startup=2.453s
+[FIRST] 0.635247s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 40.520 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b1/pytorch/repeat_2 exit=0
+[READY] pytorch inference (1, 3, 256, 256), startup=2.482s
+[FIRST] 0.636333s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 39.055 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b1/pytorch/repeat_3 exit=0
+[READY] pytorch inference (1, 3, 256, 256), startup=2.235s
+[FIRST] 0.595875s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 41.266 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b1/pytorch/repeat_1 exit=0
+[READY] pytorch inference (1, 3, 512, 512), startup=2.292s
+[FIRST] 0.870916s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 11.163 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b1/pytorch/repeat_2 exit=0
+[READY] pytorch inference (1, 3, 512, 512), startup=3.423s
+[FIRST] 0.891756s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 10.362 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b1/pytorch/repeat_3 exit=0
+[READY] pytorch inference (1, 3, 512, 512), startup=2.406s
+[FIRST] 0.867632s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 10.137 images/s
+
+
+[SUCCESS] matrix/inference_720x1280_b1/pytorch/repeat_1 exit=0
+[READY] pytorch inference (1, 3, 720, 1280), startup=2.316s
+[FIRST] 1.195502s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.750 images/s
+
+
+[SUCCESS] matrix/inference_720x1280_b1/pytorch/repeat_2 exit=0
+[READY] pytorch inference (1, 3, 720, 1280), startup=2.259s
+[FIRST] 1.109029s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.956 images/s
+
+
+[SUCCESS] matrix/inference_720x1280_b1/pytorch/repeat_3 exit=0
+[READY] pytorch inference (1, 3, 720, 1280), startup=2.100s
+[FIRST] 1.000794s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 2.947 images/s
+
+
+[SUCCESS] matrix/training_256x256_b1/pytorch/repeat_1 exit=0
+[READY] pytorch training (1, 3, 256, 256), startup=2.574s
+[FIRST] 1.711582s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 7.986 images/s
+
+
+[SUCCESS] matrix/training_256x256_b1/pytorch/repeat_2 exit=0
+[READY] pytorch training (1, 3, 256, 256), startup=2.344s
+[FIRST] 1.371559s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 7.444 images/s
+
+
+[SUCCESS] matrix/training_256x256_b1/pytorch/repeat_3 exit=0
+[READY] pytorch training (1, 3, 256, 256), startup=2.152s
+[FIRST] 1.295320s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 7.310 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b2/pytorch/repeat_1 exit=0
+[READY] pytorch inference (2, 3, 128, 128), startup=2.524s
+[FIRST] 0.690403s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 87.976 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b2/pytorch/repeat_2 exit=0
+[READY] pytorch inference (2, 3, 128, 128), startup=2.285s
+[FIRST] 0.660897s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 87.447 images/s
+
+
+[SUCCESS] matrix/inference_128x128_b2/pytorch/repeat_3 exit=0
+[READY] pytorch inference (2, 3, 128, 128), startup=2.295s
+[FIRST] 0.659655s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 88.750 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b2/pytorch/repeat_1 exit=0
+[READY] pytorch inference (2, 3, 256, 256), startup=2.816s
+[FIRST] 0.733540s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 48.358 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b2/pytorch/repeat_2 exit=0
+[READY] pytorch inference (2, 3, 256, 256), startup=2.466s
+[FIRST] 0.607106s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 44.830 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b2/pytorch/repeat_3 exit=0
+[READY] pytorch inference (2, 3, 256, 256), startup=2.177s
+[FIRST] 0.580776s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 41.931 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b4/pytorch/repeat_1 exit=0
+[READY] pytorch inference (4, 3, 256, 256), startup=2.395s
+[FIRST] 0.629119s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 49.269 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b4/pytorch/repeat_2 exit=0
+[READY] pytorch inference (4, 3, 256, 256), startup=2.121s
+[FIRST] 0.602199s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 49.871 images/s
+
+
+[SUCCESS] matrix/inference_256x256_b4/pytorch/repeat_3 exit=0
+[READY] pytorch inference (4, 3, 256, 256), startup=2.157s
+[FIRST] 0.592691s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 52.997 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b2/pytorch/repeat_1 exit=0
+[READY] pytorch inference (2, 3, 512, 512), startup=2.152s
+[FIRST] 0.884061s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 10.805 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b2/pytorch/repeat_2 exit=0
+[READY] pytorch inference (2, 3, 512, 512), startup=2.435s
+[FIRST] 0.973622s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 10.642 images/s
+
+
+[SUCCESS] matrix/inference_512x512_b2/pytorch/repeat_3 exit=0
+[READY] pytorch inference (2, 3, 512, 512), startup=2.248s
+[FIRST] 0.902887s
+[WARMUP] 20 iterations
+[DONE] 100 latency steps and 100 throughput steps; 10.490 images/s
+
+
+[SUCCESS] matrix/training_128x128_b1/pytorch/repeat_1 exit=0
+[READY] pytorch training (1, 3, 128, 128), startup=2.524s
+[FIRST] 1.407663s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 12.611 images/s
+
+
+[SUCCESS] matrix/training_128x128_b1/pytorch/repeat_2 exit=0
+[READY] pytorch training (1, 3, 128, 128), startup=2.220s
+[FIRST] 1.411093s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 13.103 images/s
+
+
+[SUCCESS] matrix/training_128x128_b1/pytorch/repeat_3 exit=0
+[READY] pytorch training (1, 3, 128, 128), startup=2.377s
+[FIRST] 1.246491s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 12.470 images/s
+
+
+[SUCCESS] matrix/training_128x128_b2/pytorch/repeat_1 exit=0
+[READY] pytorch training (2, 3, 128, 128), startup=2.385s
+[FIRST] 1.311729s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 22.190 images/s
+
+
+[SUCCESS] matrix/training_128x128_b2/pytorch/repeat_2 exit=0
+[READY] pytorch training (2, 3, 128, 128), startup=2.159s
+[FIRST] 1.289232s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 21.444 images/s
+
+
+[SUCCESS] matrix/training_128x128_b2/pytorch/repeat_3 exit=0
+[READY] pytorch training (2, 3, 128, 128), startup=2.330s
+[FIRST] 1.238013s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 21.984 images/s
+
+
+[SUCCESS] matrix/training_256x256_b2/pytorch/repeat_1 exit=0
+[READY] pytorch training (2, 3, 256, 256), startup=2.185s
+[FIRST] 1.320187s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 10.098 images/s
+
+
+[SUCCESS] matrix/training_256x256_b2/pytorch/repeat_2 exit=0
+[READY] pytorch training (2, 3, 256, 256), startup=2.263s
+[FIRST] 1.521296s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 10.702 images/s
+
+
+[SUCCESS] matrix/training_256x256_b2/pytorch/repeat_3 exit=0
+[READY] pytorch training (2, 3, 256, 256), startup=2.168s
+[FIRST] 1.329180s
+[WARMUP] 20 iterations
+[DONE] 50 latency steps and 50 throughput steps; 10.462 images/s
+
+
+[SUCCESS] capacity/training_256x256_b1/pytorch/repeat_1 exit=0
+[READY] pytorch training (1, 3, 256, 256), startup=2.293s
+[FIRST] 1.313456s
+[WARMUP] 3 iterations
+[DONE] 10 latency steps and 10 throughput steps; 7.806 images/s
+
+
+[SUCCESS] capacity/training_256x256_b2/pytorch/repeat_1 exit=0
+[READY] pytorch training (2, 3, 256, 256), startup=2.132s
+[FIRST] 1.291584s
+[WARMUP] 3 iterations
+[DONE] 10 latency steps and 10 throughput steps; 10.237 images/s
+
+
+[SUCCESS] capacity/training_256x256_b4/pytorch/repeat_1 exit=0
+[READY] pytorch training (4, 3, 256, 256), startup=2.156s
+[FIRST] 1.371587s
+[WARMUP] 3 iterations
+[DONE] 10 latency steps and 10 throughput steps; 12.770 images/s
+
+
+[FAIL] capacity/training_256x256_b8/pytorch/repeat_1 exit=124
+[READY] pytorch training (8, 3, 256, 256), startup=2.033s
+[FIRST] 33.037810s
+[WARMUP] 3 iterations
+

@@ -149,4 +149,24 @@ RTX 5060 上共完成 12 组 FP32 配置和 72 次独立运行。每组每框架
 
 256×256 训练探测中两边均完成 batch=6，batch=7、8 超时。可选 10,000 步训练和 1080p 测试未运行。 [PyTorch 性能 Log](docs/experiments/logs/benchmark_pytorch.log) · [Jittor 性能 Log](docs/experiments/logs/benchmark_jittor.log) · [逐配置性能 CSV](docs/experiments/metrics/benchmark_comparison.csv) · [逐进程性能 CSV](docs/experiments/metrics/benchmark_summary.csv) · [批量探测](docs/experiments/metrics/capacity_followup.json)
 
-[推理耗时图](docs/experiments/figures/inference_time.png) · [训练耗时图](docs/experiments/figures/training_time.png) · [19 项回归测试 Log](docs/experiments/logs/regression_tests.log) · [最终验收](docs/experiments/metrics/migration_audit.json)
+### 时间对比
+
+柱高和误差条分别为 3 次独立运行的均值和样本标准差。两张图分别比较推理延迟和单次训练更新耗时，单位为毫秒。
+
+![PyTorch 与 Jittor 在不同输入尺寸和 batch 下的推理延迟](docs/experiments/figures/inference_time.png)
+
+![PyTorch 与 Jittor 的单次训练更新耗时](docs/experiments/figures/training_time.png)
+
+### 空间占用对比
+
+显存图展示整卡采样峰值，横线为各框架运行前的显存基线。整卡读数包含桌面等其他进程的占用，CPU RSS 则只计 Benchmark 主进程。两项均以 MiB 计。
+
+![PyTorch 与 Jittor 推理时的整卡显存峰值及运行前基线](docs/experiments/figures/inference_gpu_memory.png)
+
+![PyTorch 与 Jittor 训练时的整卡显存峰值及运行前基线](docs/experiments/figures/training_gpu_memory.png)
+
+![PyTorch 与 Jittor 在推理和训练中的主进程 RSS 峰值](docs/experiments/figures/cpu_memory.png)
+
+![PyTorch 与 Jittor 的理论参数大小、实际模型权重和训练 checkpoint 大小](docs/experiments/figures/model_storage.png)
+
+[模型存储实测 CSV](docs/experiments/metrics/model_storage.csv) · [19 项回归测试 Log](docs/experiments/logs/regression_tests.log) · [最终验收](docs/experiments/metrics/migration_audit.json)

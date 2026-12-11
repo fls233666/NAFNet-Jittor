@@ -1,0 +1,113 @@
+{
+  "status": "PASS",
+  "steps": 5000,
+  "batch_size": 4,
+  "patch": 256,
+  "sample_count": 20000,
+  "train_crops": 16824,
+  "validation_ids": [
+    "GOPR0384_11_00-000001",
+    "GOPR0384_11_00-000002",
+    "GOPR0384_11_00-000003",
+    "GOPR0384_11_00-000004",
+    "GOPR0384_11_00-000005",
+    "GOPR0384_11_00-000006",
+    "GOPR0384_11_00-000007",
+    "GOPR0384_11_00-000008",
+    "GOPR0384_11_00-000009",
+    "GOPR0384_11_00-000010",
+    "GOPR0384_11_00-000011",
+    "GOPR0384_11_00-000012",
+    "GOPR0384_11_00-000013",
+    "GOPR0384_11_00-000014",
+    "GOPR0384_11_00-000015",
+    "GOPR0384_11_00-000016",
+    "GOPR0384_11_00-000017",
+    "GOPR0384_11_00-000018",
+    "GOPR0384_11_00-000019",
+    "GOPR0384_11_00-000020"
+  ],
+  "test_images": 1111,
+  "config_sha256": "4f1dd6b5259cc88977cd96ad563f429ef417d97e55391c213723fcf96742a52e",
+  "plan_sha256": "680f3d4e29c8262de4956c6481be5f9b035f0eb08db93ea798b3e0b6c4592775",
+  "frameworks": {
+    "pytorch": {
+      "final_loss": -28.320419311523438,
+      "final_val_psnr_db": 27.17354525778769,
+      "final_val_ssim": 0.8731283493261902,
+      "final_lr": 1.0009868617118041e-07,
+      "training_wall_s": 3607.2521917679987,
+      "data_s": 712.1015184670141,
+      "update_s": 2650.367860350965,
+      "validation_s": 213.1460272050026,
+      "gpu_peak_mib": 7638,
+      "gpu_baseline_mib": [
+        2248,
+        2305
+      ],
+      "cpu_peak_mib": 4429.56640625,
+      "weights_path": "artifacts/runs/gopro_batch4_pytorch_resume/weights_step_005000.pth",
+      "weights_bytes": 68681359,
+      "weights_sha256": "1c0ce3238e9ad66f4c6d9ea1f5a844535091cb2975699f09f81a1f425bb6753b",
+      "state_path": "artifacts/runs/gopro_batch4_pytorch_resume/training_step_005000.pt",
+      "state_bytes": 206159413,
+      "state_sha256": "2b9de4555803878a78695106c4872efa2d9ed254025fc2c6170b6504f80b445a",
+      "evaluation": {
+        "psnr": 26.356142423842165,
+        "ssim": 0.8711762489794342
+      },
+      "first_100_loss": -26.500858154296875,
+      "last_100_loss": -27.717269439697265,
+      "median_update_s": 0.4863231180006551,
+      "training_images_per_s": 5.54438640182724
+    },
+    "jittor": {
+      "final_loss": -28.348365783691406,
+      "final_val_psnr_db": 27.155548874204328,
+      "final_val_ssim": 0.87276260025991,
+      "final_lr": 1.0009868617118041e-07,
+      "training_wall_s": 5331.127282772999,
+      "data_s": 510.9660451378586,
+      "update_s": 4162.253792871721,
+      "validation_s": 607.340951649996,
+      "gpu_peak_mib": 7661,
+      "gpu_baseline_mib": [
+        2279,
+        1963
+      ],
+      "cpu_peak_mib": 4759.08203125,
+      "weights_path": "artifacts/runs/gopro_batch4_jittor_resume/checkpoints/weights_step_005000.pkl",
+      "weights_bytes": 68491581,
+      "weights_sha256": "346b7ed9b2aea9a91d52b837c913bcc1424f17beff3b5911e504e5a260555b2d",
+      "state_path": "artifacts/runs/gopro_batch4_jittor_resume/checkpoints/training_step_005000.pkl",
+      "state_bytes": 205479114,
+      "state_sha256": "b85776318ef7b0cd0e93f98bbf68d7b2dde0e5d96a6c03f2cb7265670598dd2c",
+      "evaluation": {
+        "psnr": 26.344068675540633,
+        "ssim": 0.8708722265771266
+      },
+      "first_100_loss": -26.49883049964905,
+      "last_100_loss": -27.69559061050415,
+      "median_update_s": 0.752160146003007,
+      "training_images_per_s": 3.7515517711662945
+    }
+  },
+  "loss_mean_abs": 0.06397363033294677,
+  "loss_last_100_mean_abs": 0.05060789108276367,
+  "loss_max_abs": 1.3096275329589844,
+  "loss_max_abs_step": 272,
+  "full_image_gap": {
+    "psnr": {
+      "mean_abs": 0.03450330172769435,
+      "p95_abs": 0.09306993833583022,
+      "max_abs": 0.22638287071046292,
+      "max_abs_image_id": "GOPR0881_11_01-000229"
+    },
+    "ssim": {
+      "mean_abs": 0.0007480651416178006,
+      "p95_abs": 0.0022786672048796253,
+      "max_abs": 0.0062832914147161745,
+      "max_abs_image_id": "GOPR0854_11_00-000021"
+    }
+  }
+}

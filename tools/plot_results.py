@@ -15,6 +15,7 @@ from artifact_io import read_json, sha256, write_json
 from compare_alignment import read_csv
 from report_sources import FIGURE_SOURCES
 from plot_benchmark import benchmark_figure, storage_figure
+from plot_gopro_training import TRAINING_FIGURES, training_figure, training_sources
 
 STYLES = (("pytorch", "PyTorch", "#2166AC", "-"), ("jittor", "Jittor", "#C34A13", "--"))
 
@@ -137,7 +138,7 @@ def gradient_errors(source):
     return figure
 
 
-def restoration(sources, output):
+def restoration(sources, output, *, updates=1000):
     """显示同一整图的两份恢复结果和逐像素框架差异。"""
     images = [plt.imread(path)[..., :3] for path in sources]
     if len({image.shape for image in images}) != 1 or images[0].shape != (720, 1280, 3):
@@ -156,7 +157,7 @@ def restoration(sources, output):
     axes.flat[4].set_axis_off()
     axes.flat[5].set_axis_off()
     figure.colorbar(error, ax=axes.flat[4], fraction=0.046, label="8-bit pixel levels")
-    figure.suptitle("GoPro · GOPR0384_11_00-000001 · 1,000 training updates")
+    figure.suptitle(f"GoPro · GOPR0384_11_00-000001 · {updates:,} training updates")
     with (output / "restoration_error.npy").open("xb") as stream:
         np.save(stream, diff, allow_pickle=False)
     return figure
@@ -179,11 +180,13 @@ def plot_figure(filename, sources, output):
     return benchmark_figure(filename, read_csv(sources[0]), read_json(sources[1]))
 
 
-def render(artifacts, output, *, alignment_only=False):
+def render(artifacts, output, *, alignment_only=False, training_results=None):
     """生成 PNG 与来源哈希清单，缺少来源时明确记录。"""
     if not alignment_only:
         output.mkdir(parents=True, exist_ok=False)
     sources_by_figure = FIGURE_SOURCES
+    if training_results is not None:
+        sources_by_figure = {**FIGURE_SOURCES, **training_sources(training_results)}
     if alignment_only:
         sources_by_figure = {name: [Path("loss_alignment.csv")] for name in
                              ("loss_alignment.png", "loss_difference.png")}
@@ -194,7 +197,10 @@ def render(artifacts, output, *, alignment_only=False):
         if absent:
             missing.append(dict(figure=name, sources=absent))
             continue
-        figure = plot_figure(name, paths, output)
+        if training_results is not None and name in TRAINING_FIGURES:
+            figure = training_figure(name, paths, output, STYLES, restoration)
+        else:
+            figure = plot_figure(name, paths, output)
         try:
             target = output / name
             with target.open("xb") as stream:
@@ -216,12 +222,16 @@ def main():
     parser.add_argument("--artifacts", type=Path, default=Path("artifacts"),
                         help="实验产物根目录或仅含 loss_alignment.csv 的目录")
     parser.add_argument("--output", type=Path, help="新图表目录，默认 artifacts/figures")
+    parser.add_argument("--training-results", type=Path,
+                        help="相对于 artifacts 的新 GoPro 训练汇总目录")
     args = parser.parse_args()
     legacy = (args.artifacts / "loss_alignment.csv").is_file()
+    if args.training_results is not None and (legacy or args.training_results.is_absolute()):
+        parser.error("--training-results 须为相对于完整 artifacts 根目录的路径")
     output = args.output or (args.artifacts if legacy else args.artifacts / "figures")
     if legacy and args.output:
         output.mkdir(parents=True, exist_ok=False)
-    render(args.artifacts, output, alignment_only=legacy)
+    render(args.artifacts, output, alignment_only=legacy, training_results=args.training_results)
 
 
 if __name__ == "__main__":

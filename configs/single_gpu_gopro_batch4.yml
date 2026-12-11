@@ -1,0 +1,38 @@
+experiment:
+  seed: 42
+  precision: fp32
+
+model:
+  width: 32
+  enc_blk_nums: [1, 1, 1, 28]
+  middle_blk_num: 1
+  dec_blk_nums: [1, 1, 1, 1]
+  train_size: [1, 3, 256, 256]
+
+data:
+  root: ../datasets/GoPro
+  manifest: ../artifacts/baseline/dataset_manifest.json
+  patch_size: 256
+  batch_size: 4
+  num_workers: 0
+  use_flip: true
+  use_rot: true
+  validation_images: 20
+
+train:
+  initial_weights: ../artifacts/alignment/phase3/initial_weights.pkl
+  total_steps: 5000
+  accumulation_steps: 1
+  learning_rate: 0.001
+  weight_decay: 0.001
+  betas: [0.9, 0.9]
+  epsilon: 1.0e-8
+  grad_clip_norm: 0.01
+  t_max: 5000
+  eta_min: 1.0e-7
+
+logging:
+  run_root: ../artifacts/runs
+  validation_every: 500
+  validate_start: true
+  checkpoint_every: 500

@@ -20,6 +20,20 @@
 
 官方公开的 width32 指标为 32.8705 dB 和 0.9606 SSIM。上表的两组本机全量结果分别使用官方预训练权重和本机从随机初值训练得到的权重。共享 NumPy/OpenCV 3D SSIM 与官方实现有可测差异，跨两组数字比较时需保留评分口径。 [官方 GoPro 模型说明](https://github.com/megvii-research/NAFNet/tree/2b4af71ebe098a92a75910c233a3965a3e93ede4#image-deblurring) · [预训练整图对齐](../artifacts/alignment/phase3/final/gopro_alignment/image_metrics_summary.json) · [从零训练复核](../artifacts/alignment/phase6/final/summary.json) · [Benchmark 比较](../artifacts/benchmark/rtx5060_fp32_20261207/final/benchmark_comparison.csv)
 
+## GoPro batch=4、5,000 步复训
+
+PyTorch 与 Jittor 使用相同的 FP32 NAFNetLocal-width32、256×256 裁剪、batch=4、随机初始权重和 GoPro 样本计划。各读取 20,000 个裁剪样本，从第 1,000 步独立续训。此前 1,000 步和独立 Benchmark 表对应各自的实验配置。
+
+| 指标 | PyTorch | Jittor |
+| --- | ---: | ---: |
+| 第 5,000 步固定 20 张验证 PSNR | 27.1735 dB | 27.1555 dB |
+| 1,111 张整图 PSNR | 26.356142 dB | 26.344069 dB |
+| 1,111 张整图 SSIM | 0.87117625 | 0.87087223 |
+| 训练墙钟 | 60.1 min | 88.9 min |
+| 整卡采样峰值 | 7,638 MiB | 7,661 MiB |
+
+[复训验收](../docs/experiments/gopro_batch4/metrics/summary.json) · [Loss 曲线](../docs/experiments/gopro_batch4/figures/train_loss.png) · [验证 PSNR](../docs/experiments/gopro_batch4/figures/val_psnr.png) · [验证 SSIM](../docs/experiments/gopro_batch4/figures/val_ssim.png) · [恢复图](../docs/experiments/gopro_batch4/figures/restoration_comparison.png)
+
 ## 环境与迁移范围
 
 GPU 为 NVIDIA GeForce RTX 5060 Laptop GPU，计算能力 12.0，设备报告 8,151 MiB，驱动 621.14。WSL2 使用 Ubuntu 24.04.5 LTS，PyTorch 2.7.1+cu128 与 Jittor 1.3.11.0 分别运行在 `nafnet` 和 `nafnet_jittor`，CUDA Toolkit 为 12.8.93。官方 PyTorch checkout 固定在 `2b4af71ebe098a92a75910c233a3965a3e93ede4`，独立参考入口位于 `pytorch/migration_tools/`。Jittor 入口在 `jittor/`，数据、绘图和核查脚本位于 `tools/`。 [环境记录](../artifacts/environment/environment.json) · [本机 Benchmark 元数据](../artifacts/benchmark/rtx5060_fp32_20261207/environment.json)

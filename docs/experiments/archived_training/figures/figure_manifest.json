@@ -1,0 +1,145 @@
+{
+  "dpi": 300,
+  "figures": {
+    "fixed_patch_100/train_loss_pytorch.png": {
+      "sha256": "b1a98d3ed00588b86aaf1dad0a4b4f0b8d34ec5b4d7b2da16d94d55c8600f094",
+      "source": "docs/experiments/metrics/loss_alignment.csv",
+      "source_sha256": "38d49a60b6d78d264d500177ba1b32dc630b354fd8281319ca9d97c11d90ec7b"
+    },
+    "fixed_patch_100/train_loss_jittor.png": {
+      "sha256": "11c79dbafde0cd8b8234e60d01246fafe4bbe9719cc45c3eef1d003e910ba901",
+      "source": "docs/experiments/metrics/loss_alignment.csv",
+      "source_sha256": "38d49a60b6d78d264d500177ba1b32dc630b354fd8281319ca9d97c11d90ec7b"
+    },
+    "fixed_patch_100/learning_rate_pytorch.png": {
+      "sha256": "825e6c88810fd836c42d1559b6d26413544dc706b15d8dfb83032181698547a4",
+      "source": "docs/experiments/archived_training/data/scheduler_alignment.csv",
+      "source_sha256": "6f9616d0872a36cf33e890d49550e04d795e2b9f97df506a9d058a9ceda952f6"
+    },
+    "fixed_patch_100/learning_rate_jittor.png": {
+      "sha256": "30cc55f7231a7a61fbd1b2741cb3cb47237d41f828a678965f9a7641e618446e",
+      "source": "docs/experiments/archived_training/data/scheduler_alignment.csv",
+      "source_sha256": "6f9616d0872a36cf33e890d49550e04d795e2b9f97df506a9d058a9ceda952f6"
+    },
+    "sample_plan_1000/train_loss_pytorch.png": {
+      "sha256": "40fa39b2bc346b2222ac263192a83920442374067af3b39e2d1227b655f8c1bc",
+      "source": "docs/experiments/metrics/loss_alignment.csv",
+      "source_sha256": "38d49a60b6d78d264d500177ba1b32dc630b354fd8281319ca9d97c11d90ec7b"
+    },
+    "sample_plan_1000/train_loss_jittor.png": {
+      "sha256": "a6c737e9ef115117cf274b1eb4abaddcf3458fd23d49e71deb2a96b21b465340",
+      "source": "docs/experiments/metrics/loss_alignment.csv",
+      "source_sha256": "38d49a60b6d78d264d500177ba1b32dc630b354fd8281319ca9d97c11d90ec7b"
+    },
+    "sample_plan_1000/learning_rate_pytorch.png": {
+      "sha256": "da5a26ef18236a105f0bf8e8cc4bfc8ef225ddbb249fe007966b4a1ff2dafc7b",
+      "source": "docs/experiments/archived_training/data/scheduler_alignment.csv",
+      "source_sha256": "6f9616d0872a36cf33e890d49550e04d795e2b9f97df506a9d058a9ceda952f6"
+    },
+    "sample_plan_1000/learning_rate_jittor.png": {
+      "sha256": "512b2294816b796a7090cecfd92e867e167db53c12258a641a044304550432b6",
+      "source": "docs/experiments/archived_training/data/scheduler_alignment.csv",
+      "source_sha256": "6f9616d0872a36cf33e890d49550e04d795e2b9f97df506a9d058a9ceda952f6"
+    },
+    "sample_plan_1000/val_psnr_pytorch.png": {
+      "sha256": "5e755260e256a18d1383cc4e7ef42ec1279f45a088bf39ab71afe15118a3027d",
+      "source": "docs/experiments/archived_training/data/validation_alignment.csv",
+      "source_sha256": "e902ab30cbc7ab506d77ec5e3e40667e3b86d2c28f4dd2985d9b35257ce235e4"
+    },
+    "sample_plan_1000/val_psnr_jittor.png": {
+      "sha256": "57798d77a89cda05df8180839fa84215024e0e8ae0e49d845d7830ae4940ffbc",
+      "source": "docs/experiments/archived_training/data/validation_alignment.csv",
+      "source_sha256": "e902ab30cbc7ab506d77ec5e3e40667e3b86d2c28f4dd2985d9b35257ce235e4"
+    },
+    "sample_plan_1000/val_ssim_pytorch.png": {
+      "sha256": "890eb396d4e553e5e2ad82766b8ed08620a70f56528f6e7643b979e4da5efb02",
+      "source": "docs/experiments/archived_training/data/validation_alignment.csv",
+      "source_sha256": "e902ab30cbc7ab506d77ec5e3e40667e3b86d2c28f4dd2985d9b35257ce235e4"
+    },
+    "sample_plan_1000/val_ssim_jittor.png": {
+      "sha256": "2579379919cbc08c21bc84ad023c96cf2c8ae20095652797656f80a45ce565b3",
+      "source": "docs/experiments/archived_training/data/validation_alignment.csv",
+      "source_sha256": "e902ab30cbc7ab506d77ec5e3e40667e3b86d2c28f4dd2985d9b35257ce235e4"
+    },
+    "training_1000/train_loss_pytorch.png": {
+      "sha256": "e28c08db99046e10bed8c9be100e9764043a8d3981f234e6ee028f1d05399242",
+      "source": "docs/experiments/metrics/train_comparison.csv",
+      "source_sha256": "7d045f38e8b20981f781b0063acdc6428d40ac7e958cf9deacc2e82b2a90f0f9"
+    },
+    "training_1000/train_loss_jittor.png": {
+      "sha256": "94b5088a3de57361a6c439e04a1ed14d77398d664172f6c2619b7f53e0d1404f",
+      "source": "docs/experiments/metrics/train_comparison.csv",
+      "source_sha256": "7d045f38e8b20981f781b0063acdc6428d40ac7e958cf9deacc2e82b2a90f0f9"
+    },
+    "training_1000/learning_rate_pytorch.png": {
+      "sha256": "53781102968295343d8d072bc426f49ece0e8bdeb85162d29e72159832124b03",
+      "source": "docs/experiments/metrics/train_comparison.csv",
+      "source_sha256": "7d045f38e8b20981f781b0063acdc6428d40ac7e958cf9deacc2e82b2a90f0f9"
+    },
+    "training_1000/learning_rate_jittor.png": {
+      "sha256": "221945eae29cde1d7ea50fa6d6c2bb0377ad0480f97da747b2ec6d5f0ae88170",
+      "source": "docs/experiments/metrics/train_comparison.csv",
+      "source_sha256": "7d045f38e8b20981f781b0063acdc6428d40ac7e958cf9deacc2e82b2a90f0f9"
+    },
+    "training_1000/val_psnr_pytorch.png": {
+      "sha256": "03539d28d15d43781cba753d0f74d89c732fa5faae7c80cfc68e4b998973940c",
+      "source": "docs/experiments/metrics/validation_comparison.csv",
+      "source_sha256": "27daf967db2b35e2c146f2f0205e9176f4a434383a1aa8d2adf0f1737c4d1dfe"
+    },
+    "training_1000/val_psnr_jittor.png": {
+      "sha256": "2db93fb6813e2b8362ed11d3fb244b116e52eaf8e37e5c74068e121e3cd3618a",
+      "source": "docs/experiments/metrics/validation_comparison.csv",
+      "source_sha256": "27daf967db2b35e2c146f2f0205e9176f4a434383a1aa8d2adf0f1737c4d1dfe"
+    },
+    "training_1000/val_ssim_pytorch.png": {
+      "sha256": "8eaf93c5fa4031aa7f8a63d0730bb7c480de1e38292efb0fe69e09fd302f02e3",
+      "source": "docs/experiments/metrics/validation_comparison.csv",
+      "source_sha256": "27daf967db2b35e2c146f2f0205e9176f4a434383a1aa8d2adf0f1737c4d1dfe"
+    },
+    "training_1000/val_ssim_jittor.png": {
+      "sha256": "f477023fb0d22c5ee8fe4c68dfc01c2a2cba5da136b8b6a36a3a2b71fc814b14",
+      "source": "docs/experiments/metrics/validation_comparison.csv",
+      "source_sha256": "27daf967db2b35e2c146f2f0205e9176f4a434383a1aa8d2adf0f1737c4d1dfe"
+    },
+    "training_5000/train_loss_pytorch.png": {
+      "sha256": "47f0e35f71d518c700f8be10ac360f72b69bac59cfc1ff80a2fc24c2d85f425c",
+      "source": "docs/experiments/gopro_batch4/metrics/train_comparison.csv",
+      "source_sha256": "2dee30190def33053b61cc111759125ae9de9960405c9ab31b560712ffa26df4"
+    },
+    "training_5000/train_loss_jittor.png": {
+      "sha256": "5748109e85ccb8fd85d74c7010d6bbfca392e98f9ea1af43d381b6e35fd56436",
+      "source": "docs/experiments/gopro_batch4/metrics/train_comparison.csv",
+      "source_sha256": "2dee30190def33053b61cc111759125ae9de9960405c9ab31b560712ffa26df4"
+    },
+    "training_5000/learning_rate_pytorch.png": {
+      "sha256": "5675744b96911a13400d8e761f6824b75647e7afc878a1c57d2353edc13d3d1b",
+      "source": "docs/experiments/gopro_batch4/metrics/train_comparison.csv",
+      "source_sha256": "2dee30190def33053b61cc111759125ae9de9960405c9ab31b560712ffa26df4"
+    },
+    "training_5000/learning_rate_jittor.png": {
+      "sha256": "a56823c95755d9d37f31447de3a0c8ed7deffa5e8a4b5509b3c73214c80f50f6",
+      "source": "docs/experiments/gopro_batch4/metrics/train_comparison.csv",
+      "source_sha256": "2dee30190def33053b61cc111759125ae9de9960405c9ab31b560712ffa26df4"
+    },
+    "training_5000/val_psnr_pytorch.png": {
+      "sha256": "e67afd99d694e3c1a93e4192902db23f1b43440994f450b4af9c5aa7296668e2",
+      "source": "docs/experiments/gopro_batch4/metrics/validation_comparison.csv",
+      "source_sha256": "d8d44e04036c8f90b9f1de4ec1dc1548fe779e8731262020cea2ba3a3da1ef9e"
+    },
+    "training_5000/val_psnr_jittor.png": {
+      "sha256": "bbc06a2b828dedd33137c7d315df218757eaddf310944573c4c453a4dd56d0ee",
+      "source": "docs/experiments/gopro_batch4/metrics/validation_comparison.csv",
+      "source_sha256": "d8d44e04036c8f90b9f1de4ec1dc1548fe779e8731262020cea2ba3a3da1ef9e"
+    },
+    "training_5000/val_ssim_pytorch.png": {
+      "sha256": "4053c7dda649ee6e4766728c22da38aef5f42771294e9f1fb522c3f0526a90bc",
+      "source": "docs/experiments/gopro_batch4/metrics/validation_comparison.csv",
+      "source_sha256": "d8d44e04036c8f90b9f1de4ec1dc1548fe779e8731262020cea2ba3a3da1ef9e"
+    },
+    "training_5000/val_ssim_jittor.png": {
+      "sha256": "f5d9b0083cf5a7333e45a83160160c34fcf9c9beebfd6c3d23ae524dbbd64383",
+      "source": "docs/experiments/gopro_batch4/metrics/validation_comparison.csv",
+      "source_sha256": "d8d44e04036c8f90b9f1de4ec1dc1548fe779e8731262020cea2ba3a3da1ef9e"
+    }
+  }
+}

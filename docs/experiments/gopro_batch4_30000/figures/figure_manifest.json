@@ -139,6 +139,62 @@
       "sources": {
         "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0"
       }
+    },
+    "train_loss_pytorch.png": {
+      "sha256": "c01b5191bed1d10b600c493677d812cfb0ee9f59bfd48bfc3fa80a0ab27cad74",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
+    },
+    "train_loss_jittor.png": {
+      "sha256": "263edb0787347ce58feb87cd530c36e78e00deb897565b13a3a826a651e91308",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
+    },
+    "val_psnr_pytorch.png": {
+      "sha256": "fd606c5de94fc1203f503725e751909579127f19baf110d83d909ceb0596713d",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/validation_comparison.csv": "7ff95e9646555ff57b8df0f4588bf98eb4dcc8b64fd4853006e04d125c6df367"
+      }
+    },
+    "val_psnr_jittor.png": {
+      "sha256": "ccd05cae4dd33cb7db7ed73c8fc3f736d4f347e1e7b6a09fa0416dfe2e08a17c",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/validation_comparison.csv": "7ff95e9646555ff57b8df0f4588bf98eb4dcc8b64fd4853006e04d125c6df367"
+      }
+    },
+    "val_ssim_pytorch.png": {
+      "sha256": "a83b46cb7ee88ed620118d10276492065c0ba486c170fc496e64bf9f74abccb5",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/validation_comparison.csv": "7ff95e9646555ff57b8df0f4588bf98eb4dcc8b64fd4853006e04d125c6df367"
+      }
+    },
+    "val_ssim_jittor.png": {
+      "sha256": "1a58ea799971f60d1c915e4efeb1aa88396f6a6ae39e9b6a2261b7af4450d883",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/validation_comparison.csv": "7ff95e9646555ff57b8df0f4588bf98eb4dcc8b64fd4853006e04d125c6df367"
+      }
+    },
+    "learning_rate_pytorch.png": {
+      "sha256": "7dd0ebe769a9c24d7d3556e6c63b8c47f67a1c6539b4723ba45889ae88f5d7d2",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
+    },
+    "learning_rate_jittor.png": {
+      "sha256": "cab3580d1bd03b65f0cabbaa563cb25f7fdc0ea8689ff56c3848f5ab93d2bedf",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
     }
   },
   "missing": []

@@ -8,6 +8,8 @@ from shutil import copyfile
 from PIL import Image
 
 from artifact_io import read_json, sha256
+from plot_gopro_training import TRAINING_FIGURES
+from report_sources import FIGURE_SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
 README_START = "<!-- gopro-extended-results -->"
@@ -44,7 +46,7 @@ def readme_section(report, destination):
     count, batch, patch = report["steps"], report["batch_size"], report["patch"]
     title = f"GoPro 完整训练 · batch={batch}、{count:,} 步"
     val_count = len(report["validation_ids"])
-    text = f"""### {title}
+    text = f"""## {title}
 
 两框架使用相同的随机初值和样本计划，FP32，裁剪 {patch}×{patch}，各累计处理 {report['sample_count']:,} 个样本。训练过程中在同一组 {val_count} 张整图上验证，结束后分别评估全部 {report['test_images']:,} 张 GoPro 测试图。以下指标均来自本次训练。 [训练和评估复核]({link}/metrics/summary.json)
 
@@ -58,18 +60,28 @@ def readme_section(report, destination):
 
 两框架的全量平均 PSNR 相差 **{abs(a['psnr']-b['psnr']):.5f} dB**。最后 100 步 Loss 的平均绝对差为 {report['loss_last_100_mean_abs']:.5f}。Loss 图的浅线为原始记录，深线为 100 步移动平均。 [训练 CSV]({link}/metrics/train_comparison.csv) · [验证 CSV]({link}/metrics/validation_comparison.csv) · [全量逐图 CSV]({link}/metrics/image_metrics_comparison.csv) · [图表来源]({link}/figures/figure_manifest.json) · [分段日志]({link}/logs/)
 
-![GoPro 训练 Loss 与 100 步移动平均]({link}/figures/train_loss.png)
+同一指标的两张图使用相同的横纵轴范围。
 
-![GoPro 固定验证集 PSNR]({link}/figures/val_psnr.png)
+![PyTorch GoPro 训练 Loss 与 100 步移动平均]({link}/figures/train_loss_pytorch.png)
+
+![Jittor GoPro 训练 Loss 与 100 步移动平均]({link}/figures/train_loss_jittor.png)
+
+![PyTorch 固定验证集 PSNR]({link}/figures/val_psnr_pytorch.png)
+
+![Jittor 固定验证集 PSNR]({link}/figures/val_psnr_jittor.png)
 
 <details>
 <summary>训练差值、SSIM、学习率、耗时、空间占用和恢复样例</summary>
 
 ![训练 Loss 绝对差]({link}/figures/training_loss_difference.png)
 
-![固定验证集 SSIM]({link}/figures/val_ssim.png)
+![PyTorch 固定验证集 SSIM]({link}/figures/val_ssim_pytorch.png)
 
-![学习率]({link}/figures/learning_rate.png)
+![Jittor 固定验证集 SSIM]({link}/figures/val_ssim_jittor.png)
+
+![PyTorch 学习率]({link}/figures/learning_rate_pytorch.png)
+
+![Jittor 学习率]({link}/figures/learning_rate_jittor.png)
 
 ![完整训练耗时及分项]({link}/figures/training_run_time.png)
 
@@ -95,7 +107,7 @@ def publish(evidence, results, figures, destination, artifacts):
     rows(results / "image_metrics_comparison.csv", report["test_images"])
 
     figure_manifest = read_json(figures / "figure_manifest.json")
-    if figure_manifest["missing"] or len(figure_manifest["figures"]) != 20:
+    if figure_manifest["missing"] or set(figure_manifest["figures"]) != set(FIGURE_SOURCES) | set(TRAINING_FIGURES):
         raise ValueError("图表或来源未齐全")
     sources = {"figures/figure_manifest.json": figures / "figure_manifest.json"}
     for name, entry in figure_manifest["figures"].items():

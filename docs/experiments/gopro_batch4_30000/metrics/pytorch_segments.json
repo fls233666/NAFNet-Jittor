@@ -1,0 +1,52 @@
+[
+  {
+    "run_id": "pytorch_updates_003000_attempt_2",
+    "monitor": "pytorch_updates_003000_attempt_2",
+    "end_step": 3000
+  },
+  {
+    "run_id": "pytorch_updates_006000_attempt_1",
+    "monitor": "pytorch_updates_006000_attempt_1",
+    "end_step": 6000
+  },
+  {
+    "run_id": "pytorch_updates_009000_attempt_1",
+    "monitor": "pytorch_updates_009000_attempt_1",
+    "end_step": 9000
+  },
+  {
+    "run_id": "pytorch_updates_012000_attempt_1",
+    "monitor": "pytorch_updates_012000_attempt_1",
+    "end_step": 12000
+  },
+  {
+    "run_id": "pytorch_updates_015000_attempt_1",
+    "monitor": "pytorch_updates_015000_attempt_1",
+    "end_step": 15000
+  },
+  {
+    "run_id": "pytorch_updates_018000_attempt_1",
+    "monitor": "pytorch_updates_018000_attempt_1",
+    "end_step": 18000
+  },
+  {
+    "run_id": "pytorch_updates_021000_attempt_1",
+    "monitor": "pytorch_updates_021000_attempt_1",
+    "end_step": 21000
+  },
+  {
+    "run_id": "pytorch_updates_024000_attempt_1",
+    "monitor": "pytorch_updates_024000_attempt_1",
+    "end_step": 24000
+  },
+  {
+    "run_id": "pytorch_updates_027000_attempt_1",
+    "monitor": "pytorch_updates_027000_attempt_1",
+    "end_step": 27000
+  },
+  {
+    "run_id": "pytorch_updates_030000_attempt_1",
+    "monitor": "pytorch_updates_030000_attempt_1",
+    "end_step": 30000
+  }
+]

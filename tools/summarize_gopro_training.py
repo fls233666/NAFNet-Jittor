@@ -24,18 +24,22 @@ def check(condition, message):
         raise ValueError(message)
 
 
+def checkpoint_paths(framework, folder, step):
+    """返回指定框架同一步的状态和模型权重路径。"""
+    if framework == "pytorch":
+        return folder / f"training_step_{step:06d}.pt", folder / f"weights_step_{step:06d}.pth"
+    directory = folder / "checkpoints"
+    return directory / f"training_step_{step:06d}.pkl", directory / f"weights_step_{step:06d}.pkl"
+
+
 def read_training(framework, segments, evidence, config, plan, plan_hash, initial, validation_ids):
-    """读两个完整训练段，检查初值、样本游标、全局步及固定验证集。"""
+    """读完整训练段，检查初值、样本游标、全局步及固定验证集。"""
     total = config["train"]["total_steps"]
     batch = config["data"]["batch_size"]
     val_interval = config["logging"]["validation_every"]
-    check(len(segments) == 2, "需要相同配置下的训练段和恢复段")
-    def checkpoint_paths(folder, step):
-        if framework == "pytorch":
-            return folder / f"training_step_{step:06d}.pt", folder / f"weights_step_{step:06d}.pth"
-        directory = folder / "checkpoints"
-        return directory / f"training_step_{step:06d}.pkl", directory / f"weights_step_{step:06d}.pkl"
+    check(bool(segments), "需要训练分段记录")
     train_rows, val_rows, resources = [], [], []
+    previous = None
     for i, (folder, monitor) in enumerate(segments):
         saved = read_json(folder / "metadata.json")
         resolved = yaml.safe_load((folder / "config_resolved.yml").read_text())
@@ -76,8 +80,8 @@ def read_training(framework, segments, evidence, config, plan, plan_hash, initia
             check(init == initial[key] and saved["start_step"] == 0 and resume is None, f"{folder}: 初值错误")
         else:
             midpoint = len(train_rows)
-            check(saved["start_step"] == midpoint and saved["end_step"] == total
-                  and Path(resume).resolve() == checkpoint_paths(segments[0][0], midpoint)[0].resolve(),
+            check(saved["start_step"] == midpoint and midpoint < saved["end_step"] <= total
+                  and Path(resume).resolve() == checkpoint_paths(framework, previous, midpoint)[0].resolve(),
                   f"{folder}: 恢复断点、步数或训练终点不符")
         new_rows = read_csv(folder / "train_metrics.csv")
         check([int(row["step"]) for row in new_rows] == list(range(saved["start_step"] + 1, saved["end_step"] + 1)),
@@ -88,6 +92,7 @@ def read_training(framework, segments, evidence, config, plan, plan_hash, initia
         check(process["exit_code"] == 0 and process["memory_scope"] == "device_sampled_peak"
               and process["cpu_memory_scope"] == "main_process_sampled_rss", f"{monitor}: 运行或资源采样异常")
         resources.append(process)
+        previous = folder
 
     expected_steps = list(range(1, total + 1))
     check([int(r["step"]) for r in train_rows] == expected_steps, f"{framework}: 未完整训练")
@@ -107,7 +112,7 @@ def read_training(framework, segments, evidence, config, plan, plan_hash, initia
     for row in val_rows:
         check(row["status"] == "SUCCESS" and int(row["images"]) == len(validation_ids)
               and all(math.isfinite(float(row[k])) for k in ("psnr_db", "ssim")), f"{framework}: 验证结果异常")
-    state, weights = checkpoint_paths(segments[-1][0], total)
+    state, weights = checkpoint_paths(framework, segments[-1][0], total)
     return train_rows, val_rows, dict(
         final_loss=float(train_rows[-1]["loss"]), final_val_psnr_db=float(val_rows[-1]["psnr_db"]),
         final_val_ssim=float(val_rows[-1]["ssim"]), final_lr=float(train_rows[-1]["lr"]),
@@ -122,11 +127,19 @@ def read_training(framework, segments, evidence, config, plan, plan_hash, initia
         state_path=str(state), state_bytes=state.stat().st_size, state_sha256=sha256(state))
 
 
+def evaluation_folder(evidence, framework):
+    """定位通过的全量评估，兼容旧实验和安全重试产生的新目录。"""
+    completed = evidence / f"{framework}_evaluation_completed.json"
+    if completed.is_file():
+        return evidence / read_json(completed)["directory"]
+    return evidence / f"{framework}_evaluation"
+
+
 def evaluation(evidence, artifact, ids, models):
     """复算两份全量逐图指标并核对模型哈希。"""
     tables = {}
     for framework in FRAMEWORKS:
-        folder = evidence / f"{framework}_evaluation"
+        folder = evaluation_folder(evidence, framework)
         if framework == "pytorch":
             saved = read_json(folder / "pytorch_test_summary.json")
             means = saved["mean_metrics"]
@@ -185,7 +198,11 @@ def summarize(config_path, evidence, runs, artifact):
     for framework in FRAMEWORKS:
         alias = "torch" if framework == "pytorch" else "jt"
         name = f"gopro_batch4_{framework}"
-        segments = ((runs / name, f"{alias}_start"), (runs / f"{name}_resume", f"{alias}_resume"))
+        history = evidence / f"{framework}_segments.json"
+        if history.is_file():
+            segments = [(runs / item["run_id"], item["monitor"]) for item in read_json(history)]
+        else:
+            segments = ((runs / name, f"{alias}_start"), (runs / f"{name}_resume", f"{alias}_resume"))
         curves[framework], validations[framework], results[framework] = read_training(
             framework, segments, evidence, config, plan, plan_hash, initial, ids[:val_count])
 
@@ -221,7 +238,7 @@ def summarize(config_path, evidence, runs, artifact):
     for label, pixels in (("blur", blur), ("sharp", gt)):
         check(cv2.imwrite(str(sample_dir / f"{label}.png"), pixels), f"保存 {label} 失败")
     for framework in FRAMEWORKS:
-        source = evidence / f"{framework}_evaluation/restored" / f"{SAMPLE}.png"
+        source = evaluation_folder(evidence, framework) / "restored" / f"{SAMPLE}.png"
         image = cv2.imread(str(source))
         check(image is not None and image.shape == blur.shape, f"{source}: 恢复图不完整")
         with (sample_dir / f"{framework}.png").open("xb") as stream:

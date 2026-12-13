@@ -1,0 +1,145 @@
+{
+  "matplotlib": "3.10.9",
+  "dpi": 300,
+  "figures": {
+    "train_loss.png": {
+      "sha256": "f38f1fa9a56bd34773fd7146b3e3bded556717b4434c6be5a2a3a8bd5b3af4c3",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
+    },
+    "loss_alignment.png": {
+      "sha256": "38b3fa256eb11bfdc7250a8a3d441d7558e0981ce235d49e91d3cf7de16dddc4",
+      "sources": {
+        "alignment/phase5/final/loss_alignment.csv": "38d49a60b6d78d264d500177ba1b32dc630b354fd8281319ca9d97c11d90ec7b"
+      }
+    },
+    "loss_difference.png": {
+      "sha256": "a5b3ab702e9aff10046e3447aca946bb2cca0bed075516adaf8f4cc5cfede501",
+      "sources": {
+        "alignment/phase5/final/loss_alignment.csv": "38d49a60b6d78d264d500177ba1b32dc630b354fd8281319ca9d97c11d90ec7b"
+      }
+    },
+    "val_psnr.png": {
+      "sha256": "3cdaebbee902b533cbd1e6cc93786b7093563091de979180ea7d27a4ec269200",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/validation_comparison.csv": "7ff95e9646555ff57b8df0f4588bf98eb4dcc8b64fd4853006e04d125c6df367"
+      }
+    },
+    "val_ssim.png": {
+      "sha256": "ae5423b54c894e6fdb9756f917312b2b92d1d995ebd4dce6eefb99f2912f81d3",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/validation_comparison.csv": "7ff95e9646555ff57b8df0f4588bf98eb4dcc8b64fd4853006e04d125c6df367"
+      }
+    },
+    "learning_rate.png": {
+      "sha256": "43498d28e6f8472618b110d34e5c360d6f42cae008f46d93c1a8ca474e2c47e4",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
+    },
+    "layer_error.png": {
+      "sha256": "b4d03d3d1f5ed57a522fe530cfe732e4781e9ca1a4fa3eaa1a2a8fe0030f5e36",
+      "sources": {
+        "alignment/phase3/final/forward_ordered/layer_alignment.csv": "a8364eb1fc8d3b63cae88c7e1b09586fe1dc1f1058d16ede127a650413b764f1",
+        "alignment/phase3/final/forward_ordered/forward_summary.json": "eb46935f40fd0bc4c14aeeff1d2328d5d036015d1147b375af8e2174f486037e"
+      }
+    },
+    "gradient_error.png": {
+      "sha256": "bbff8eedeb6b5aec5fc2fe3ae4d0fe97bdb60774da474b6fa248b72cc915add6",
+      "sources": {
+        "alignment/phase5/final/gradient_alignment.csv": "f1619b105ac98fbb7af0a84167f406bca7a6c99c7b5e8cd5519ffba0d47633c6"
+      }
+    },
+    "inference_time.png": {
+      "sha256": "56be6b68c0e4cc99441394584e6820cf5ae2de9c9259ba167f3bfbb150363ee2",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "training_time.png": {
+      "sha256": "a53fc83f9fbb59ca389fe43c3877b03b7998d6ff602b0a449d4ffcf12eac78f7",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "throughput.png": {
+      "sha256": "8a972f370eb89200d0fbd6569aeac1784c2aa7fd0e7dea6465effd8b7797126c",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "inference_gpu_memory.png": {
+      "sha256": "0db0d4e1a25a37226c4781008267dd65ba835f989d14a8811e55f90051d7425d",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "training_gpu_memory.png": {
+      "sha256": "ec8f950d74a2dd3d2562fef8911cdb4468abf8c70961c742dbdaed2969303e2a",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "cpu_memory.png": {
+      "sha256": "b5f944b1fadd87a7fbaf1314dd971a44a28d6a3e911e5da6c144d837097ff4f7",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "cold_start.png": {
+      "sha256": "c2bb80fdda9f1968e2c7417d958d1c5d000f26fea6e861a88e485e6e5dffa3d4",
+      "sources": {
+        "benchmark/rtx5060_fp32_20261207/final/benchmark_summary.csv": "51540655a9ba3fd282455dae9bdb153d4bd79e8d8413059dfae60b1e998417fc",
+        "benchmark/rtx5060_fp32_20261207/config_resolved.json": "bac43eefcb93c2dbcbaa5dec2922c890b04c5f701f8e55b35915b12d6030c7f6"
+      }
+    },
+    "model_storage.png": {
+      "sha256": "5c9a16b7aaacfa204422d09dda79da3ea9a34bccec9210de89690255471f6113",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/model_storage.csv": "308face14704a5b37d722c9f984bafff42fea5c132355777dfb3c2be4e06be35"
+      }
+    },
+    "restoration_comparison.png": {
+      "sha256": "bc74f4de100acf0a99b12ca59474937e265f6b92bae5806ed644293899e7b445",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/restoration/blur.png": "30404601f99bdcb56f9d880d33f593d63a8a2ac5f8d6d40286544ad613064373",
+        "alignment/gopro_batch4_30000/final/restoration/sharp.png": "b1b85b4831cded1ac3413e254f09b7a961a7f81937153d0fe73aebbde0553b43",
+        "alignment/gopro_batch4_30000/final/restoration/pytorch.png": "5ba3af5ac8ac29c84458be556b51fbb7210705b4203b69878b6bab09c1eed539",
+        "alignment/gopro_batch4_30000/final/restoration/jittor.png": "88a9a795c626031cc33f3e12d5d605ad9b18a5829db3b5caaa439fd3e28a84c8"
+      }
+    },
+    "training_loss_difference.png": {
+      "sha256": "9ecca192e1eed06d1156b527dd5c551872b972cf8b0d2335679aad4468fa7e4d",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
+        "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
+      }
+    },
+    "training_run_time.png": {
+      "sha256": "49a734f36b1b1dfbc3c8d64bafcc5ab093bc9dd29498f537b7437f1da4c278e9",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0"
+      }
+    },
+    "training_run_memory.png": {
+      "sha256": "485b372a3fac66c81bca97dd05771e4e53129dbe3e101bf6ad3c472649644748",
+      "sources": {
+        "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0"
+      }
+    }
+  },
+  "missing": []
+}

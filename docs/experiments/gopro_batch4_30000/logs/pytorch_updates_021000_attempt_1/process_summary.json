@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "elapsed_s": 1837.359047089998,
+  "memory_scope": "device_sampled_peak",
+  "baseline_utilization_pct": 25,
+  "baseline_temperature_c": 61.3,
+  "cpu_peak_mib": 5865.90625,
+  "cpu_memory_scope": "main_process_sampled_rss",
+  "baseline_mib": 1918,
+  "total_mib": 8151,
+  "peak_mib": 7539,
+  "sample_count": 18108,
+  "requested_interval_ms": 100,
+  "mean_interval_ms": 106.03733362787872
+}

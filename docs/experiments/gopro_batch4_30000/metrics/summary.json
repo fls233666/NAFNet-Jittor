@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "steps": 30000,
+  "batch_size": 4,
+  "patch": 256,
+  "sample_count": 120000,
+  "train_crops": 16824,
+  "validation_ids": [
+    "GOPR0384_11_00-000001",
+    "GOPR0384_11_00-000002",
+    "GOPR0384_11_00-000003",
+    "GOPR0384_11_00-000004",
+    "GOPR0384_11_00-000005",
+    "GOPR0384_11_00-000006",
+    "GOPR0384_11_00-000007",
+    "GOPR0384_11_00-000008",
+    "GOPR0384_11_00-000009",
+    "GOPR0384_11_00-000010",
+    "GOPR0384_11_00-000011",
+    "GOPR0384_11_00-000012",
+    "GOPR0384_11_00-000013",
+    "GOPR0384_11_00-000014",
+    "GOPR0384_11_00-000015",
+    "GOPR0384_11_00-000016",
+    "GOPR0384_11_00-000017",
+    "GOPR0384_11_00-000018",
+    "GOPR0384_11_00-000019",
+    "GOPR0384_11_00-000020"
+  ],
+  "test_images": 1111,
+  "config_sha256": "a33b83122cb3538b6000b9ee1bc7eca5a436f8c41163934e3c95b93830459dd6",
+  "plan_sha256": "5eac2485a7f6aef5e672b2bf4295315d12b7bc16d793f811ef5cc103a860db2b",
+  "frameworks": {
+    "pytorch": {
+      "final_loss": -26.915449142456055,
+      "final_val_psnr_db": 29.475649028424762,
+      "final_val_ssim": 0.9095523753593497,
+      "final_lr": 1.0000274128260371e-07,
+      "training_wall_s": 18930.204580976,
+      "data_s": 4142.09180102582,
+      "update_s": 14047.777378872532,
+      "validation_s": 574.4671777509984,
+      "gpu_peak_mib": 7659,
+      "gpu_baseline_mib": [
+        1716,
+        2167,
+        1416,
+        2189,
+        1884,
+        2035,
+        1918,
+        1829,
+        1815,
+        1976
+      ],
+      "cpu_peak_mib": 6013.6484375,
+      "weights_path": "artifacts/runs/gopro_batch4_30000/pytorch_updates_030000_attempt_1/weights_step_030000.pth",
+      "weights_bytes": 68681359,
+      "weights_sha256": "1577ce039254cc4a07c6a74bf5a77f60bbe60cfd0a4837798fc2e9ca6fb377f4",
+      "state_path": "artifacts/runs/gopro_batch4_30000/pytorch_updates_030000_attempt_1/training_step_030000.pt",
+      "state_bytes": 206159413,
+      "state_sha256": "276647e3a5e32a56e764b71f27ca713bb906d4bfa33f36d609bd9305ef055444",
+      "evaluation": {
+        "psnr": 28.45487322945156,
+        "ssim": 0.9072693795892651
+      },
+      "first_100_loss": -26.495840492248536,
+      "last_100_loss": -29.808961467742918,
+      "median_update_s": 0.4423119814991878,
+      "training_images_per_s": 6.339075707644205
+    },
+    "jittor": {
+      "final_loss": -26.935901641845703,
+      "final_val_psnr_db": 29.48405381642121,
+      "final_val_ssim": 0.9099022220749091,
+      "final_lr": 1.0000274128260371e-07,
+      "training_wall_s": 22858.070268947984,
+      "data_s": 3402.1057815219174,
+      "update_s": 18056.071456415524,
+      "validation_s": 1184.9889779440164,
+      "gpu_peak_mib": 7845,
+      "gpu_baseline_mib": [
+        2297,
+        2272,
+        1470,
+        1689,
+        1317,
+        906,
+        1056,
+        1515,
+        1389,
+        1341
+      ],
+      "cpu_peak_mib": 5453.9140625,
+      "weights_path": "artifacts/runs/gopro_batch4_30000/jittor_updates_030000_attempt_1/checkpoints/weights_step_030000.pkl",
+      "weights_bytes": 68491581,
+      "weights_sha256": "e1c0600ecf6e825eaf6e6be1d156e0f3b38ed58f3749e0c0e685d5d4983179d7",
+      "state_path": "artifacts/runs/gopro_batch4_30000/jittor_updates_030000_attempt_1/checkpoints/training_step_030000.pkl",
+      "state_bytes": 205479133,
+      "state_sha256": "9c44ce249ba095ba0594ed4918457ac05105e3b9416e43fa08ecdfdbf9b29855",
+      "evaluation": {
+        "psnr": 28.422984577335235,
+        "ssim": 0.9067846457610064
+      },
+      "first_100_loss": -26.493937492370605,
+      "last_100_loss": -29.791044540405274,
+      "median_update_s": 0.5806283700003405,
+      "training_images_per_s": 5.249786993743583
+    }
+  },
+  "loss_mean_abs": 0.13825851135253905,
+  "loss_last_100_mean_abs": 0.11280828475952148,
+  "loss_max_abs": 2.865558624267578,
+  "loss_max_abs_step": 181,
+  "full_image_gap": {
+    "psnr": {
+      "mean_abs": 0.11436849973477671,
+      "p95_abs": 0.31844285558784513,
+      "max_abs": 0.8051646052766017,
+      "max_abs_image_id": "GOPR0881_11_01-000284"
+    },
+    "ssim": {
+      "mean_abs": 0.0015960043431485558,
+      "p95_abs": 0.005780512940542659,
+      "max_abs": 0.02282382152756779,
+      "max_abs_image_id": "GOPR0410_11_00-000130"
+    }
+  }
+}

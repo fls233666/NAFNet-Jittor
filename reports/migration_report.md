@@ -101,3 +101,7 @@ python tools/check_artifacts.py --artifacts artifacts --figures artifacts/figure
 
 - Chen 等，*Simple Baselines for Image Restoration*，ECCV 2022。 [论文](https://arxiv.org/abs/2204.04676)
 - Kassis、Agarwal、He、Patel 与 Brueckner，*Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents*，arXiv:2609.00065，绘图工作流参考。 [预印本](https://doi.org/10.48550/arXiv.2609.00065)
+
+## GoPro 完整训练 · batch=4、30,000 步
+
+两框架各完成 30,000 次更新，均完成 1,111 张 GoPro 整图评估。 [训练验收](../docs/experiments/gopro_batch4_30000/metrics/summary.json) · [逐图比较](../docs/experiments/gopro_batch4_30000/metrics/image_metrics_comparison.csv) · [图表来源](../docs/experiments/gopro_batch4_30000/figures/figure_manifest.json)

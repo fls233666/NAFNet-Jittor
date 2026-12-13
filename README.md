@@ -115,6 +115,49 @@ python tools/plot_results.py --artifacts artifacts --training-results alignment/
 | 256×256 训练 1,000 步 | 末 100 步平均绝对差 0.00952 | 20 张整图的平均 PSNR 为 26.5045 / 26.5074 dB |
 | 256×256、batch=4 复训 5,000 步 | 末 100 步平均绝对差 0.05061 | 20 张整图的平均 PSNR 为 27.1735 / 27.1555 dB |
 
+<!-- gopro-extended-results -->
+
+### GoPro 完整训练 · batch=4、30,000 步
+
+两框架使用相同的随机初值和样本计划，FP32，裁剪 256×256，各累计处理 120,000 个样本。训练过程中在同一组 20 张整图上验证，结束后分别评估全部 1,111 张 GoPro 测试图。以下指标均来自本次训练。 [训练和评估复核](docs/experiments/gopro_batch4_30000/metrics/summary.json)
+
+| 指标 | PyTorch | Jittor |
+| --- | ---: | ---: |
+| 最终固定验证 PSNR | 29.4756 dB | 29.4841 dB |
+| 全量整图 PSNR | 28.454873 dB | 28.422985 dB |
+| 全量整图 SSIM | 0.90726938 | 0.90678465 |
+| 训练墙钟（含验证、保存和续训） | 5.26 h | 6.35 h |
+| 采样整卡显存峰值 | 7,659 MiB | 7,845 MiB |
+
+两框架的全量平均 PSNR 相差 **0.03189 dB**。最后 100 步 Loss 的平均绝对差为 0.11281。Loss 图的浅线为原始记录，深线为 100 步移动平均。 [训练 CSV](docs/experiments/gopro_batch4_30000/metrics/train_comparison.csv) · [验证 CSV](docs/experiments/gopro_batch4_30000/metrics/validation_comparison.csv) · [全量逐图 CSV](docs/experiments/gopro_batch4_30000/metrics/image_metrics_comparison.csv) · [图表来源](docs/experiments/gopro_batch4_30000/figures/figure_manifest.json) · [分段日志](docs/experiments/gopro_batch4_30000/logs/)
+
+![GoPro 训练 Loss 与 100 步移动平均](docs/experiments/gopro_batch4_30000/figures/train_loss.png)
+
+![GoPro 固定验证集 PSNR](docs/experiments/gopro_batch4_30000/figures/val_psnr.png)
+
+<details>
+<summary>训练差值、SSIM、学习率、耗时、空间占用和恢复样例</summary>
+
+![训练 Loss 绝对差](docs/experiments/gopro_batch4_30000/figures/training_loss_difference.png)
+
+![固定验证集 SSIM](docs/experiments/gopro_batch4_30000/figures/val_ssim.png)
+
+![学习率](docs/experiments/gopro_batch4_30000/figures/learning_rate.png)
+
+![完整训练耗时及分项](docs/experiments/gopro_batch4_30000/figures/training_run_time.png)
+
+![整卡显存及主进程内存](docs/experiments/gopro_batch4_30000/figures/training_run_memory.png)
+
+![最终 checkpoint 大小](docs/experiments/gopro_batch4_30000/figures/model_storage.png)
+
+![两套最终权重恢复的同一张 GoPro 整图](docs/experiments/gopro_batch4_30000/figures/restoration_comparison.png)
+
+</details>
+
+[完整图表目录](docs/experiments/gopro_batch4_30000/figures/)包含本次复训图，以及按原始实验数据重新导出的短程、算子和独立 Benchmark 图。
+
+<!-- /gopro-extended-results -->
+
 ### GoPro 正式复训曲线
 
 PyTorch 和 Jittor 从同一份随机初值开始，使用同一份样本计划。每个框架完成 5,000 次更新、累计 20,000 个裁剪，第 1,000 步保存后用独立进程恢复。验证固定使用 20 张整图，每 500 步测一次。图中浅线为逐步 Loss，深线为过去 100 步的移动平均。末 100 步的两框架 Loss 平均绝对差为 0.05061。

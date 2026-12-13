@@ -44,7 +44,47 @@ def rolling_mean(values, width=100):
     return (cumulative[width:] - cumulative[:-width]) / width
 
 
-def split_curve(rows, name, framework, description, styles, column=None, smoothing=100):
+def loss_trend(steps, values, framework, label, color, description, epoch_steps):
+    """将长期趋势和原始 Loss 分上下两栏，使用双框架共用的横纵轴范围。"""
+    figure, (trend, raw) = plt.subplots(
+        2, 1, figsize=(8.5, 5.3), sharex=True, layout="constrained",
+        gridspec_kw={"height_ratios": [2, 1]},
+    )
+    window = min(1000, len(steps))
+    complete_steps = len(steps) // epoch_steps * epoch_steps
+    rolling = {key: rolling_mean(series, window) for key, series in values.items()}
+    epochs = {key: series[:complete_steps].reshape(-1, epoch_steps).mean(axis=1)
+              for key, series in values.items()}
+
+    trend.plot(steps[window - 1:], rolling[framework], color=color, linewidth=1.7,
+               label=f"{window:,}-update trailing mean")
+    trend.scatter(steps[epoch_steps - 1:complete_steps:epoch_steps], epochs[framework],
+                  color=color, edgecolor="white", linewidth=0.8, s=42, zorder=3,
+                  label="Complete-epoch mean")
+    trend_values = (*rolling.values(), *epochs.values())
+    low = min(series.min() for series in trend_values)
+    high = max(series.max() for series in trend_values)
+    margin = max((high - low) * 0.12, 0.1)
+    trend.set_ylim(low - margin, high + margin)
+    trend.set_title(f"{label} · GoPro training loss · {description}", loc="left", fontsize=10)
+    trend.set_ylabel("Mean PSNR loss")
+    trend.legend(ncols=2, fontsize=8, loc="upper right")
+
+    raw.plot(steps, values[framework], color=color, linewidth=0.45, alpha=0.25)
+    low = min(series.min() for series in values.values())
+    high = max(series.max() for series in values.values())
+    margin = max((high - low) * 0.05, 0.1)
+    raw.set_ylim(low - margin, high + margin)
+    raw.set_xlim(0, steps[-1])
+    raw.set_title("Raw loss per update", loc="left", fontsize=9)
+    raw.set_ylabel("PSNR loss")
+    raw.set_xlabel("Optimizer update")
+    for axis in (trend, raw):
+        axis.grid(alpha=0.22)
+    return figure
+
+
+def split_curve(rows, name, framework, description, styles, column=None, smoothing=100, epoch_steps=None):
     """绘制单框架曲线，坐标由同一实验的两套指标共同确定。"""
     metric, title, unit = SPLIT_METRICS[name]
     steps = np.array([int(row["step"]) for row in rows])
@@ -55,8 +95,11 @@ def split_curve(rows, name, framework, description, styles, column=None, smoothi
     if not all(np.isfinite(series).all() for series in values.values()):
         raise ValueError(f"{description}: {metric} 含非有限值")
 
-    figure, axis = plt.subplots(figsize=(8.5, 3.9), layout="constrained")
     (_, label, color, _), = [style for style in styles if style[0] == framework]
+    if metric == "loss" and epoch_steps and len(steps) >= 2 * epoch_steps:
+        return loss_trend(steps, values, framework, label, color, description, epoch_steps)
+
+    figure, axis = plt.subplots(figsize=(8.5, 3.9), layout="constrained")
     series = values[framework]
     if metric == "loss" and smoothing and len(series) >= smoothing:
         axis.plot(steps, series, color=color, linewidth=0.6, alpha=0.20, label="Per update")
@@ -181,5 +224,11 @@ def training_figure(filename, sources, output, styles, restoration):
             raise ValueError(f"{sources[1]}: 训练首末步不符")
         if first and len(rows) != total:
             raise ValueError(f"{sources[1]}: 训练逐步记录缺失")
-        return split_curve(rows, name, framework, description, styles)
+        epoch_steps = None
+        if name == "train_loss" and report.get("train_crops", 0):
+            train_crops = report["train_crops"]
+            samples_per_update = report["sample_count"] // total
+            if samples_per_update > 0 and train_crops % samples_per_update == 0:
+                epoch_steps = train_crops // samples_per_update
+        return split_curve(rows, name, framework, description, styles, epoch_steps=epoch_steps)
     return curves(filename, sources[1], report, styles)

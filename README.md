@@ -97,13 +97,13 @@ python tools/plot_results.py --artifacts artifacts \
 | 训练墙钟（含验证、保存和续训） | 5.26 h | 6.35 h |
 | 采样整卡显存峰值 | 7,659 MiB | 7,845 MiB |
 
-两框架的全量平均 PSNR 相差 **0.03189 dB**。最后 100 步 Loss 的平均绝对差为 0.11281。Loss 图的浅线为原始记录，深线为 100 步移动平均。 [训练 CSV](docs/experiments/gopro_batch4_30000/metrics/train_comparison.csv) · [验证 CSV](docs/experiments/gopro_batch4_30000/metrics/validation_comparison.csv) · [全量逐图 CSV](docs/experiments/gopro_batch4_30000/metrics/image_metrics_comparison.csv) · [图表来源](docs/experiments/gopro_batch4_30000/figures/figure_manifest.json) · [分段日志](docs/experiments/gopro_batch4_30000/logs/)
+两框架的全量平均 PSNR 相差 **0.03189 dB**。最后 100 步 Loss 的平均绝对差为 0.11281。每张 Loss 图的上半部分显示 1,000 步后向移动平均与完整 epoch 的均值，下半部分保留逐步原始 Loss。每个完整 epoch 为 4,206 步，末尾未满一轮的数据仍显示在原始曲线和移动平均中。 [训练 CSV](docs/experiments/gopro_batch4_30000/metrics/train_comparison.csv) · [验证 CSV](docs/experiments/gopro_batch4_30000/metrics/validation_comparison.csv) · [全量逐图 CSV](docs/experiments/gopro_batch4_30000/metrics/image_metrics_comparison.csv) · [图表来源](docs/experiments/gopro_batch4_30000/figures/figure_manifest.json) · [分段日志](docs/experiments/gopro_batch4_30000/logs/)
 
 同一指标的两张图使用相同的横纵轴范围。
 
-![PyTorch GoPro 训练 Loss 与 100 步移动平均](docs/experiments/gopro_batch4_30000/figures/train_loss_pytorch.png)
+![PyTorch GoPro 训练 Loss 与趋势](docs/experiments/gopro_batch4_30000/figures/train_loss_pytorch.png)
 
-![Jittor GoPro 训练 Loss 与 100 步移动平均](docs/experiments/gopro_batch4_30000/figures/train_loss_jittor.png)
+![Jittor GoPro 训练 Loss 与趋势](docs/experiments/gopro_batch4_30000/figures/train_loss_jittor.png)
 
 ![PyTorch 固定验证集 PSNR](docs/experiments/gopro_batch4_30000/figures/val_psnr_pytorch.png)
 

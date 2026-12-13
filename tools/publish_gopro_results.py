@@ -46,6 +46,15 @@ def readme_section(report, destination):
     count, batch, patch = report["steps"], report["batch_size"], report["patch"]
     title = f"GoPro 完整训练 · batch={batch}、{count:,} 步"
     val_count = len(report["validation_ids"])
+    samples_per_update = report["sample_count"] // count
+    use_epoch_view = (samples_per_update > 0 and report["train_crops"] > 0
+                      and report["train_crops"] % samples_per_update == 0
+                      and count >= 2 * (report["train_crops"] // samples_per_update))
+    if use_epoch_view:
+        loss_caption = ("每张 Loss 图的上半部分显示 1,000 步后向移动平均与完整 epoch 的均值，"
+                        "下半部分保留每一步的原始 Loss。")
+    else:
+        loss_caption = "Loss 图的浅线为原始记录，深线为 100 步移动平均。"
     text = f"""## {title}
 
 两框架使用相同的随机初值和样本计划，FP32，裁剪 {patch}×{patch}，各累计处理 {report['sample_count']:,} 个样本。训练过程中在同一组 {val_count} 张整图上验证，结束后分别评估全部 {report['test_images']:,} 张 GoPro 测试图。以下指标均来自本次训练。 [训练和评估复核]({link}/metrics/summary.json)
@@ -58,13 +67,13 @@ def readme_section(report, destination):
 | 训练墙钟（含验证、保存和续训） | {pytorch['training_wall_s']/3600:.2f} h | {jittor['training_wall_s']/3600:.2f} h |
 | 采样整卡显存峰值 | {pytorch['gpu_peak_mib']:,} MiB | {jittor['gpu_peak_mib']:,} MiB |
 
-两框架的全量平均 PSNR 相差 **{abs(a['psnr']-b['psnr']):.5f} dB**。最后 100 步 Loss 的平均绝对差为 {report['loss_last_100_mean_abs']:.5f}。Loss 图的浅线为原始记录，深线为 100 步移动平均。 [训练 CSV]({link}/metrics/train_comparison.csv) · [验证 CSV]({link}/metrics/validation_comparison.csv) · [全量逐图 CSV]({link}/metrics/image_metrics_comparison.csv) · [图表来源]({link}/figures/figure_manifest.json) · [分段日志]({link}/logs/)
+两框架的全量平均 PSNR 相差 **{abs(a['psnr']-b['psnr']):.5f} dB**。最后 100 步 Loss 的平均绝对差为 {report['loss_last_100_mean_abs']:.5f}。{loss_caption} [训练 CSV]({link}/metrics/train_comparison.csv) · [验证 CSV]({link}/metrics/validation_comparison.csv) · [全量逐图 CSV]({link}/metrics/image_metrics_comparison.csv) · [图表来源]({link}/figures/figure_manifest.json) · [分段日志]({link}/logs/)
 
 同一指标的两张图使用相同的横纵轴范围。
 
-![PyTorch GoPro 训练 Loss 与 100 步移动平均]({link}/figures/train_loss_pytorch.png)
+![PyTorch GoPro 训练 Loss 与趋势]({link}/figures/train_loss_pytorch.png)
 
-![Jittor GoPro 训练 Loss 与 100 步移动平均]({link}/figures/train_loss_jittor.png)
+![Jittor GoPro 训练 Loss 与趋势]({link}/figures/train_loss_jittor.png)
 
 ![PyTorch 固定验证集 PSNR]({link}/figures/val_psnr_pytorch.png)
 

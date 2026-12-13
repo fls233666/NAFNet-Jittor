@@ -141,14 +141,14 @@
       }
     },
     "train_loss_pytorch.png": {
-      "sha256": "c01b5191bed1d10b600c493677d812cfb0ee9f59bfd48bfc3fa80a0ab27cad74",
+      "sha256": "c5c2f94ac84cfe7d2bebeac82ac1d6dedfa8ccfbb58f92d7845f4765d7183b14",
       "sources": {
         "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
         "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"
       }
     },
     "train_loss_jittor.png": {
-      "sha256": "263edb0787347ce58feb87cd530c36e78e00deb897565b13a3a826a651e91308",
+      "sha256": "5445a713f6b21b3dad0683103fe853ce166e4f81a621ac8f8a67483c2b2da5a8",
       "sources": {
         "alignment/gopro_batch4_30000/final/summary.json": "fc03147362ce67f84ba5862923c1f4589b530fca11a965a505a601a237b270e0",
         "alignment/gopro_batch4_30000/final/train_comparison.csv": "526dd0862a082f6bb04ba4f9ffa888f15d5616af930911982b38ae6fdba48691"

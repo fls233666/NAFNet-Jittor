@@ -2,6 +2,36 @@
 
 用 Jittor 实现 GoPro 单图运动去模糊模型 NAFNetLocal-width32，并在同一张 GPU 上与官方 PyTorch 实现比较。论文为 Chen 等的 *Simple Baselines for Image Restoration*（ECCV 2022）。 [项目 GitHub](https://github.com/fls233666/NAFNet-Jittor) · [论文](https://arxiv.org/abs/2204.04676) · [Jittor 实现](jittor/nafnet_jt/models/nafnet.py)
 
+## GoPro 去模糊示例
+
+选取 GoPro 测试集中来自不同序列的 6 帧。恢复结果使用本项目从零训练 30,000 步、batch=4 的 NAFNetLocal-width32 Jittor 权重，以 FP32 进行整图推理。 [训练与评估记录](docs/experiments/gopro_batch4_30000/metrics/summary.json)
+
+每组从左到右为模糊输入、模型恢复和清晰参考（GT）。上排为整图，下排为黄框标出的同一处 320×180 像素裁剪。 [样本及裁剪坐标](docs/deblurring_examples/gallery.json)
+
+**广场摊车** · `GOPR0384_11_00-000008`
+
+[![广场摊车的模糊输入、NAFNet 恢复与清晰参考](docs/deblurring_examples/GOPR0384_11_00-000008.png)](docs/deblurring_examples/GOPR0384_11_00-000008.png)
+
+**街巷卷帘门** · `GOPR0385_11_01-003063`
+
+[![街巷卷帘门的模糊输入、NAFNet 恢复与清晰参考](docs/deblurring_examples/GOPR0385_11_01-003063.png)](docs/deblurring_examples/GOPR0385_11_01-003063.png)
+
+**花瓣和叶片** · `GOPR0396_11_00-000023`
+
+[![花瓣和叶片的模糊输入、NAFNet 恢复与清晰参考](docs/deblurring_examples/GOPR0396_11_00-000023.png)](docs/deblurring_examples/GOPR0396_11_00-000023.png)
+
+**路口车流** · `GOPR0410_11_00-000218`
+
+[![路口车流的模糊输入、NAFNet 恢复与清晰参考](docs/deblurring_examples/GOPR0410_11_00-000218.png)](docs/deblurring_examples/GOPR0410_11_00-000218.png)
+
+**林间小径** · `GOPR0862_11_00-000063`
+
+[![林间小径的模糊输入、NAFNet 恢复与清晰参考](docs/deblurring_examples/GOPR0862_11_00-000063.png)](docs/deblurring_examples/GOPR0862_11_00-000063.png)
+
+**商业步道** · `GOPR0881_11_01-000278`
+
+[![商业步道的模糊输入、NAFNet 恢复与清晰参考](docs/deblurring_examples/GOPR0881_11_01-000278.png)](docs/deblurring_examples/GOPR0881_11_01-000278.png)
+
 ## 环境配置
 
 实测环境为 WSL2 Ubuntu 24.04、RTX 5060 Laptop GPU（8,151 MiB）、Python 3.10 和 CUDA Toolkit 12.8.93。Jittor 1.3.11.0 与 PyTorch 2.7.1+cu128 在两个 Conda 环境中分别运行。以下命令从本仓库根目录执行。已有对应环境时，直接激活即可。

@@ -1,0 +1,112 @@
+{
+  "dataset": "GoPro/test",
+  "image_size_wh": [
+    1280,
+    720
+  ],
+  "crop_xyxy": "zero-based; right and bottom exclusive",
+  "selection": "One frame from each of six sequences, based on input and reference only.",
+  "framework": "Jittor",
+  "precision": "FP32",
+  "inference": "whole_image",
+  "checkpoint": "artifacts/runs/gopro_batch4_30000/jittor_updates_030000_attempt_1/checkpoints/weights_step_030000.pkl",
+  "checkpoint_sha256": "e1c0600ecf6e825eaf6e6be1d156e0f3b38ed58f3749e0c0e685d5d4983179d7",
+  "examples": [
+    {
+      "id": "GOPR0384_11_00-000008",
+      "description": "广场摊车",
+      "crop_xyxy": [
+        20,
+        272,
+        340,
+        452
+      ],
+      "file": "GOPR0384_11_00-000008.png",
+      "input_sha256": "f0a67b09691487649b9c1fcb0741bad2c938a9bc80e262a39396b7a110ebc29d",
+      "restoration_sha256": "0b4707133fed76c1a5e9a66a7a2eaa5d2ae89c7df161f39941768c8bda0e3a69",
+      "target_sha256": "d038b686aa0482a3804144a5cf0d7a9b9caf14686ffeed900f3d70608757e5f2",
+      "input_psnr_db": 26.829395956809606,
+      "restored_psnr_db": 30.589826703167496
+    },
+    {
+      "id": "GOPR0385_11_01-003063",
+      "description": "街巷卷帘门",
+      "crop_xyxy": [
+        60,
+        164,
+        380,
+        344
+      ],
+      "file": "GOPR0385_11_01-003063.png",
+      "input_sha256": "0c5a737e57037168a278761cf9cbaa082d654c9c2bf724ee78e93574820367c4",
+      "restoration_sha256": "2cae7308b2020579bdc5f1df58758836a10f141a5f08bd5ea5d97ed646b8a192",
+      "target_sha256": "f61888ee6943837a7abeb2d0f99b1765084e0cf376e675df20f5616ce4a0708e",
+      "input_psnr_db": 27.507768794856617,
+      "restored_psnr_db": 31.09610921765626
+    },
+    {
+      "id": "GOPR0396_11_00-000023",
+      "description": "花瓣和叶片",
+      "crop_xyxy": [
+        900,
+        128,
+        1220,
+        308
+      ],
+      "file": "GOPR0396_11_00-000023.png",
+      "input_sha256": "1fdc965662303f94ee91362cefb74bce23feda414d55d64615624c9f33345eda",
+      "restoration_sha256": "5009645a18e2ef47bfc48c02a34b1da06eaa0851a539a8d35e3c3bbc025ae928",
+      "target_sha256": "466a2c817d5f0af29b05bb2a8e17b6c04920a31afa3e1c9dc390d9768aab8879",
+      "input_psnr_db": 27.717858174616133,
+      "restored_psnr_db": 29.294098398156567
+    },
+    {
+      "id": "GOPR0410_11_00-000218",
+      "description": "路口车流",
+      "crop_xyxy": [
+        140,
+        452,
+        460,
+        632
+      ],
+      "file": "GOPR0410_11_00-000218.png",
+      "input_sha256": "de025329071cdc6e07e9008410a895ee5fc84ea9075c2d131534bec965057f28",
+      "restoration_sha256": "7ff89d5bb7e73cae567a997f4fcc19c670f18fedff9490a21701ae5fbe0582cc",
+      "target_sha256": "ff1f86f796b70fb06f11bf51792ac198cd9b50cc7cd6d332940ba279bbcd5262",
+      "input_psnr_db": 25.531527601690843,
+      "restored_psnr_db": 26.889633218219856
+    },
+    {
+      "id": "GOPR0862_11_00-000063",
+      "description": "林间小径",
+      "crop_xyxy": [
+        580,
+        236,
+        900,
+        416
+      ],
+      "file": "GOPR0862_11_00-000063.png",
+      "input_sha256": "02e5dd87770ec81bacf9162bb8eb8d5dd464ece530713327f56af4c62abb5d02",
+      "restoration_sha256": "2dacb5c32e364acbb4b76bccda4bf450c926f77c75df2f759a494a936f3d847a",
+      "target_sha256": "0c3dea4ad17462f8f96776c7dd348acf91ac5d599a36e0df6f9163d7ed5d2fe0",
+      "input_psnr_db": 20.280175865996263,
+      "restored_psnr_db": 23.3057115700632
+    },
+    {
+      "id": "GOPR0881_11_01-000278",
+      "description": "商业步道",
+      "crop_xyxy": [
+        500,
+        308,
+        820,
+        488
+      ],
+      "file": "GOPR0881_11_01-000278.png",
+      "input_sha256": "50e67db438d2b649095e6a2e59ff5a07dce4be65e607affa1645920def540d56",
+      "restoration_sha256": "9cb98e57b29e42ed59af0d3910a1f234dcb6b27469f9f75c1799631c1349a01f",
+      "target_sha256": "30f655fad3348484a2c3bcf68771c8dde6fba282f5fa4bdd68cae2cac7c7f784",
+      "input_psnr_db": 24.870043047879264,
+      "restored_psnr_db": 30.339452902439803
+    }
+  ]
+}
